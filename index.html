@@ -463,7 +463,16 @@ function pmLang(l){document.getElementById('pmEn').style.display=l==='en'?'block
 function addFromModal(){if(!PM)return;CART.push(PM);document.getElementById('count').textContent=CART.length;document.getElementById('productModal').style.display='none';if(navigator.vibrate)navigator.vibrate(35);openCart();}
 
 let LANG='en';
-function siteLang(){LANG=LANG==='en'?'ar':'en';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=LANG==='en'?el.dataset.en:el.dataset.ar);document.getElementById('langToggle').textContent=LANG==='en'?'EN | عربي':'عربي | EN';if(navigator.vibrate)navigator.vibrate(20);}
+const TR={'Shop':'تسوق','Why us':'لماذا نحن','Catalogue':'الكتالوج','Gold Rings':'خواتم ذهب','Necklaces':'قلائد ذهب','Bracelets':'أساور ذهب','Earrings':'أقراط ذهب','Bangles':'غوايش ذهب','Sets':'أطقم ذهب','Gold Bars':'سبائك ذهب','Zero Making Charge':'بدون مصنعية','Shop by Karat':'تسوق حسب العيار','Bridal':'للعروس','Gifts':'هدايا','Gold Guide':'دليل الذهب','Payment':'الدفع','Services':'الخدمات','Add to cart':'أضف إلى السلة','Shop Collections — تسوق المجموعات':'تسوق المجموعات','Timeless gold,':'ذهب خالد،','made to shine every day.':'مصنوع ليلمع كل يوم.','Shop gold jewellery by category':'تسوق المجوهرات الذهبية حسب الفئة','Certified gold':'ذهب معتمد','Fast delivery':'توصيل سريع','Easy returns':'إرجاع سهل','Arabic & English support':'دعم بالعربية والإنجليزية','Back to Collections':'العودة إلى المجموعات','Load more':'عرض المزيد','Checkout':'إتمام الشراء','Your Cart':'سلة التسوق'};
+function siteLang(){LANG=LANG==='en'?'ar':'en';
+document.querySelectorAll('[data-en]').forEach(el=>el.textContent=LANG==='en'?el.dataset.en:el.dataset.ar);
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+while(n=walker.nextNode()){const t=n.textContent.trim();if(!t||t.includes('Lumi'))continue;
+if(LANG==='ar'&&TR[t]){n._en=t;n.textContent=n.textContent.replace(t,TR[t]);}
+else if(LANG==='en'&&n._en){n.textContent=n.textContent.replace(t,n._en);}}
+document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+document.getElementById('langToggle').textContent=LANG==='en'?'EN | عربي':'عربي | EN';
+if(navigator.vibrate)navigator.vibrate(20);}
 
 const INFO={
 guide:['Gold Guide — Buying Gold in Dubai','<p>Learn how to buy certified 18K, 21K and 22K gold jewellery in Dubai and the UAE. 18K gold is durable for diamond rings and everyday wear, 21K balances purity and strength for bangles and sets, and 22K offers rich colour for traditional bridal gold. Always check hallmarked purity, clear weight, making charge and VAT invoice before you buy gold online.</p><p>دليل شراء الذهب في دبي: تعرف على الفرق بين عيار 18 و21 و22 وكيفية التحقق من النقاء والوزن والمصنعية.</p>'],
