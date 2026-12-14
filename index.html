@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://cdn.shopify.com" crossorigin><meta name="theme-color" content="#0e1512"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Buy Gold Jewellery Online in Dubai, UAE — 18K 21K 22K Rings, Necklaces & Bracelets | Lumière Jewellery</title>
 <meta name="keywords" content="gold jewellery Dubai, buy gold online UAE, 22K gold rings, 21K gold bracelet, 18K gold necklace, diamond jewellery Dubai, custom name necklace, zero making charge gold, fast delivery jewellery UAE, مجوهرات ذهب دبي, شراء ذهب اونلاين, خواتم ذهب عيار 22, توصيل سريع, أفضل سعر ذهب">
 <meta name="description" content="Buy certified 18K, 21K & 22K gold jewellery online in Dubai, UAE: rings, necklaces, bracelets, earrings & custom name jewellery. Best gold prices, zero making charge offers, fast insured delivery, Arabic & English support.">
@@ -122,6 +122,7 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 .cat-card{background:#fff}
 .cat-card img{width:100%;height:100%;object-fit:contain!important;padding:14px;box-sizing:border-box;background:#fff}
 .pay span{display:inline-flex;align-items:center;gap:4px;padding:9px 16px;border-radius:12px;min-height:42px}
+.card,.cat,.prod{transition:transform .35s ease,box-shadow .35s ease}.card:hover,.cat:hover,.prod:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(201,162,39,.18)}.prod img,.cat img{transition:transform .5s ease}.prod:hover img,.cat:hover img{transform:scale(1.05)}.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}html{scroll-behavior:smooth}::selection{background:#c9a227;color:#111}
 </style>
 
 <link rel="canonical" href="https://issamzedka.github.io/jewellery-store-demo/">
@@ -156,7 +157,7 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 <h3 style="color:var(--gold)">🛒 Your Cart</h3>
 <div id="cartItems" style="margin:18px 0;display:flex;flex-direction:column;gap:12px"></div>
 <p id="cartTotal" style="font-weight:800;font-size:1.1rem"></p>
-<a href="#payment" onclick="document.getElementById('cartDrawer').style.display='none'"><button style="width:100%;padding:14px">Checkout</button></a>
+<button onclick="document.getElementById('cartDrawer').style.display='none';openCheckout()" style="width:100%;padding:14px">Checkout</button>
 </div>
 
 <div id="productModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:120;overflow:auto;padding:20px">
@@ -382,7 +383,7 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
       <div class="card"><h3>Can I pay in installments?</h3><p>Split your purchase into easy monthly payments at checkout, and exchange or return within our clear policy window.</p></div>
     </div>
   </section>
-  <footer>
+  <section class="sec"><h2>Gold jewellery Dubai buying guide</h2><p class="sub">Shop certified 18K, 21K and 22K gold rings, necklaces, bracelets, bangles, earrings, bridal sets and 24K gold bars online in Dubai and across the UAE. Compare daily gold price per gram, zero making charge offers, lightweight everyday designs, Arabic name necklaces and custom jewellery made to order — with fast insured delivery, VAT invoice, authenticity certificate, Tabby and Tamara installments, and gold exchange.</p><p class="sub">تسوق مجوهرات ذهب عيار 18 و21 و22 في دبي والإمارات: خواتم وقلائد وأساور وغوايش وأقراط وأطقم عروس وسبائك ذهب، مع بدون مصنعية وتوصيل سريع وسعر الذهب اليوم.</p></section><footer>
     <div class="footmenu"><a href="#catalogue">Catalogue</a><a href="#" onclick="openInfo('karat');return false">Shop by Karat</a><a href="#collections">Collections</a><a href="#" onclick="openInfo('guide');return false">Gold Guide</a><a href="https://issamzedka.github.io/issam-services/">About the designer</a></div>
     
     <p style="max-width:820px;margin:14px auto">Popular categories: gold rings in Dubai · 22K gold necklace UAE · 21K gold bangles · 18K gold earrings · diamond engagement rings Dubai · Arabic name necklace · zero making charge gold</p>
@@ -489,5 +490,7 @@ services:['Our Services — Custom Gold, Exchange & Support','<p>Custom Arabic n
 function openInfo(k){const d=INFO[k];if(!d)return;document.getElementById('infoTitle').textContent=d[0];document.getElementById('infoBody').innerHTML=d[1];document.title=d[0]+' | Lumi\u00e8re Jewellery Dubai';document.getElementById('infoModal').style.display='block';if(navigator.vibrate)navigator.vibrate(20);}
 
 </script>
-</body>
+<div id="checkoutModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99;align-items:center;justify-content:center;padding:16px"><form id="checkoutForm" style="background:#141a17;color:#fff;border:1px solid #c9a227;border-radius:20px;padding:22px;max-width:440px;width:100%;display:grid;gap:10px"><h3 style="margin:0">Checkout — Your details</h3><input name="name" required placeholder="Full name" style="padding:12px;border-radius:10px"><input name="email" type="email" required placeholder="Email" style="padding:12px;border-radius:10px"><input name="phone" required placeholder="Phone / WhatsApp" style="padding:12px;border-radius:10px"><input name="city" required placeholder="City" style="padding:12px;border-radius:10px"><input name="address" required placeholder="Address" style="padding:12px;border-radius:10px"><textarea name="notes" placeholder="Notes (optional)" style="padding:12px;border-radius:10px"></textarea><input type="hidden" name="order" id="orderField"><button class="btn" type="submit">Send order</button><button type="button" onclick="document.getElementById('checkoutModal').style.display='none'" style="background:none;color:#aaa;border:0">Close</button><p id="checkoutMsg" style="margin:0;color:#c9a227"></p></form></div>
+<script>document.getElementById('checkoutForm').addEventListener('submit',async e=>{e.preventDefault();let f=e.target;document.getElementById('orderField').value=document.getElementById('cartItems')?document.getElementById('cartItems').innerText:'';let m=document.getElementById('checkoutMsg');m.textContent='Sending...';try{let r=await fetch(window.ORDER_ENDPOINT,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});m.textContent=r.ok?'Order sent ✓ We will contact you soon.':'Please try again.';if(r.ok)f.reset()}catch(x){m.textContent='Please try again.'}});function openCheckout(){document.getElementById('checkoutModal').style.display='flex'}</script>
+<script>let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.card,.cat,.sec h2').forEach(el=>{el.classList.add('reveal');io.observe(el)});</script></body>
 </html>
