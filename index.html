@@ -151,7 +151,7 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 <button onclick="document.getElementById('productModal').style.display='none'" style="float:right;background:none;border:none;font-size:1.4rem;cursor:pointer">✕</button>
 <img id="pmImg" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px">
 <h2 id="pmTitle"></h2><p id="pmAr"></p><p id="pmPrice" style="font-weight:800;font-size:1.2rem"></p>
-<p id="pmDesc"></p>
+<h3>English</h3><p id="pmDesc"></p><h3>العربية</h3><p id="pmDescAr" dir="rtl" style="text-align:right"></p>
 <ul><li>✅ Certified hallmarked gold purity</li><li>⚖️ Clear weight & VAT invoice</li><li>🚚 Fast insured delivery Dubai & UAE</li><li>💳 Tabby / Tamara installments</li><li>🏷️ Zero making charge offers</li><li>💬 Arabic & English support</li></ul>
 <button onclick="addFromModal()" style="width:100%;padding:15px">Add to cart — أضف إلى السلة</button>
 </div></div>
@@ -439,8 +439,8 @@ function openProduct(name,k,cat,price,img,ar){
   document.getElementById('pmTitle').textContent=name;
   document.getElementById('pmAr').textContent=ar||'';
   document.getElementById('pmPrice').textContent='AED '+price.toLocaleString();
-  document.getElementById('pmDesc').textContent='Hand-finished certified '+k+' gold '+cat+' with hallmarked purity, clear weight and VAT invoice. Buy gold jewellery online in Dubai & UAE with best gold price, fast insured delivery, zero making charge offers, Tabby/Tamara installments and Arabic & English support. مجوهرات ذهب عيار '+k.slice(0,2)+' في دبي — توصيل سريع وأفضل سعر.';
-  document.getElementById('productModal').style.display='block';
+  const styles=['hand-finished','polished','engraved','minimal','bridal','everyday','gift-ready','heritage-inspired'];const st=styles[price%styles.length];document.getElementById('pmDesc').textContent='Unique '+st+' design — hand-finished certified '+k+' gold '+cat+' with hallmarked purity, clear weight and VAT invoice. Buy gold jewellery online in Dubai & UAE with best gold price, fast insured delivery, zero making charge offers, Tabby/Tamara installments and Arabic & English support.';
+  document.getElementById('pmDescAr').textContent='تصميم فريد من الذهب عيار '+k.slice(0,2)+' مع نقاء معتمد ووزن واضح وفاتورة ضريبة القيمة المضافة. شراء مجوهرات ذهب أونلاين في دبي والإمارات بأفضل سعر ذهب وتوصيل سريع مؤمّن وعروض بدون مصنعية ودفع بالتقسيط عبر تابي وتمارا ودعم بالعربية والإنجليزية.';document.getElementById('productModal').style.display='block';
   if(navigator.vibrate)navigator.vibrate(20);
 }
 function addFromModal(){if(!PM)return;CART.push(PM);document.getElementById('count').textContent=CART.length;document.getElementById('productModal').style.display='none';if(navigator.vibrate)navigator.vibrate(35);openCart();}
