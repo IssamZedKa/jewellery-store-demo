@@ -93,6 +93,14 @@ button,.menu a,.cat-card,.product,.badge{transition:all .3s ease}
 button:hover,.menu a:hover{transform:translateY(-2px)}
 .cart{transition:all .3s ease}.cart:hover{border-color:var(--gold)}
 @media(min-width:901px){.wrap{max-width:1180px}nav .links{gap:18px}}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+.product img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(min-width:900px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
+.cat-card{border-radius:50%;aspect-ratio:1/1}
+.cat-card span{left:50%;transform:translateX(-50%);white-space:nowrap}
 </style>
 
 <link rel="canonical" href="https://issamzedka.github.io/jewellery-store-demo/">
@@ -177,6 +185,9 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
       <a class="cat-card" href="#shop" onclick="showCat('bracelets')"><img src="bracelet.jpg" alt="Gold bracelets in Dubai — أساور ذهب"><span>Bracelets · أساور</span></a>
       <a class="cat-card" href="#shop" onclick="showCat('zero')"><img src="bracelet.jpg" alt="Zero making charge gold jewellery Dubai — ذهب بدون مصنعية"><span>Zero Making Charge · بدون مصنعية</span></a>
       <a class="cat-card" href="#shop" onclick="showCat('earrings')"><img src="earrings.jpg" alt="Gold earrings in Dubai — أقراط ذهب"><span>Earrings · أقراط</span></a>
+    <a class="cat-card" href="#shop" onclick="showCat('bangles')"><img src="bracelet.jpg" alt="Gold bangles in Dubai — غوايش ذهب"><span>Bangles · غوايش</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('sets')"><img src="necklace.jpg" alt="Gold sets in Dubai — أطقم ذهب"><span>Sets · أطقم</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('bars')"><img src="bracelet.jpg" alt="Gold bars in Dubai — سبائك ذهب"><span>Gold Bars · سبائك</span></a>
     </div>
   </section>
 
@@ -384,18 +395,18 @@ function renderCat(){
   const grid=document.querySelector('.grid'); if(!grid)return;
   let list=CATALOG.filter(x=>currentCat==='all'||x.cat===currentCat||(currentCat==='zero'&&x.zero));
   const head=document.querySelector('#shop h2')||document.querySelector('.section h2');
-  grid.innerHTML=list.slice(0,shown).map(x=>`<article class="product"><img src="${x.img}" alt="${x.name} Dubai — ${x.ar}" loading="lazy" decoding="async" width="800" height="800"><div class="info"><span class="tag">${x.cat} · ${x.k}${x.zero?' · Zero Making Charge':''}</span><h3 onclick="openProduct('${x.name}','${x.k}','${x.cat}',${x.price})" style="cursor:pointer">${x.name}</h3><p>${x.ar}</p><p>Hand-finished certified ${x.k} gold with hallmarked purity, clear weight and VAT invoice. Buy online in Dubai & UAE with fast insured delivery, best gold price${x.zero?', zero making charge — pay gold value only':''}, Tabby/Tamara installments and Arabic & English support.</p><p style="font-size:.85rem">⚖️ Certified weight & purity · VAT invoice · 4 interest-free payments</p><div class="row"><span class="price"><s>AED ${x.was.toLocaleString()}</s> AED ${x.price.toLocaleString()}</span><button onclick="add(this)">Add to cart</button></div></div></article>`).join('')
+  grid.innerHTML=list.slice(0,shown).map(x=>`<article class="product"><img src="${x.img}" alt="${x.name} Dubai — ${x.ar}" loading="lazy" decoding="async" width="500" height="500"><div class="info"><span class="tag">${x.cat} · ${x.k}${x.zero?' · Zero Making Charge':''}</span><h3 onclick="openProduct('${x.name}','${x.k}','${x.cat}',${x.price})" style="cursor:pointer">${x.name}</h3><p>${x.ar}</p><p>Hand-finished certified ${x.k} gold with hallmarked purity, clear weight and VAT invoice. Buy online in Dubai & UAE with fast insured delivery, best gold price${x.zero?', zero making charge — pay gold value only':''}, Tabby/Tamara installments and Arabic & English support.</p><p style="font-size:.85rem">⚖️ Certified weight & purity · VAT invoice · 4 interest-free payments</p><div class="row"><span class="price"><s>AED ${x.was.toLocaleString()}</s> AED ${x.price.toLocaleString()}</span><button onclick="add(this)">Add to cart</button></div></div></article>`).join('')
   + (list.length>shown?`<div style="grid-column:1/-1;text-align:center"><button onclick="shown+=24;renderCat()" style="padding:14px 28px">Load more (${list.length-shown} more)</button></div>`:'');
   const count=document.getElementById('catCount'); if(count)count.textContent=list.length+' products';
 }
-function showCat(c){currentCat=c;shown=24;document.getElementById('drawer').classList.remove('open');
+function showCat(c){currentCat=c;shown=24;document.querySelectorAll('.wrap > section, .wrap > header').forEach(el=>{if(el.id!=='shop')el.style.display='none'});const shop=document.getElementById('shop');if(shop)shop.style.display='block';document.getElementById('drawer').classList.remove('open');
   const t=document.getElementById('catTitle'); if(t)t.textContent={all:'All Products — كل المنتجات',rings:'Gold Rings in Dubai — خواتم ذهب في دبي',necklaces:'Gold Necklaces in Dubai — قلائد ذهب في دبي',bracelets:'Gold Bracelets in Dubai — أساور ذهب في دبي',earrings:'Gold Earrings in Dubai — أقراط ذهب في دبي',zero:'Zero Making Charge — بدون مصنعية',bangles:'Gold Bangles in Dubai — غوايش ذهب في دبي',sets:'Gold Sets in Dubai — أطقم ذهب في دبي',bars:'Gold Bars in Dubai — سبائك ذهب في دبي'}[c];
   renderCat(); document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
 document.addEventListener('DOMContentLoaded',()=>{
   const sec=document.querySelector('.grid').closest('section'); sec.id='shop';
   const h=sec.querySelector('h2'); if(h){h.id='catTitle';}
-  const p=document.createElement('p');p.id='catCount';p.className='sub';h.after(p);
-  renderCat();
+  const back=document.createElement('button');back.textContent='← Back to Collections';back.onclick=()=>{document.querySelectorAll('.wrap > section, .wrap > header').forEach(el=>el.style.display='');sec.style.display='none';window.scrollTo({top:0,behavior:'smooth'})};h.before(back);const p=document.createElement('p');p.id='catCount';p.className='sub';h.after(p);
+  sec.style.display='none';
 });
 
 
