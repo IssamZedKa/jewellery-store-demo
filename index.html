@@ -53,7 +53,7 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
 .section{margin-top:52px}
 .section h2{font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.01em}
 .section .sub{color:var(--muted);margin:6px 0 20px;max-width:720px}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .cat-card{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--text)}
 .cat-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .4s}
 .cat-card:hover img{transform:scale(1.06)}
@@ -97,7 +97,7 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
   </nav>
   <div class="topbar">Today's gold rate reference · 22K <b>AED 512/g</b> · 21K <b>AED 489/g</b> · 18K <b>AED 419/g</b> · Certified gold · UAE delivery</div>
   <nav class="menu">
-    <a href="#catalogue">Catalogue</a><a href="#shop">Gold Rings</a><a href="#shop">Necklaces</a><a href="#shop">Bracelets</a><a href="#shop">Earrings</a><a href="#karat">Shop by Karat</a><a href="#collections">Bridal</a><a href="#collections">Gifts</a><a href="#faq">Gold Guide</a>
+    <a href="#catalogue">Catalogue</a><a href="#shop">Gold Rings</a><a href="#shop">Necklaces</a><a href="#shop">Bracelets</a><a href="#shop">Earrings</a><a href="#karat">Shop by Karat</a><a href="#collections">Bridal</a><a href="#collections">Gifts</a><a href="#zero">Zero Making Charge</a><a href="#faq">Gold Guide</a>
   </nav>
 
   <header class="hero">
@@ -122,6 +122,14 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
       <span class="badge">🔄 Gold exchange at full value</span>
     </div>
   </section>
+
+  <section class="section" id="zero">
+    <div class="newsletter">
+      <h2>Zero Making Charge Collection ✦</h2>
+      <p>Pay <b>gold value only</b> — zero making charge, zero labour fees on selected 18K, 21K &amp; 22K designs. مجموعة بدون مصنعية: ادفع قيمة الذهب فقط.</p>
+      <div class="badges"><span class="badge">0% making charge</span><span class="badge">Certified gold</span><span class="badge">Fast UAE delivery</span><span class="badge">Best gold price in Dubai</span></div>
+    </div>
+  </section>
   <section class="section" id="catalogue">
     <h2>Shop gold jewellery by category</h2>
     <p class="sub">Browse our catalogue of gold rings, necklaces, bracelets and earrings in Dubai &amp; the UAE — تسوق المجوهرات الذهبية: خواتم، قلائد، أساور وأقراط ذهب عيار 18 و21 و22.</p>
@@ -129,6 +137,7 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
       <a class="cat-card" href="#shop"><img src="ring.jpg" alt="Gold rings in Dubai — خواتم ذهب"><span>Gold Rings · خواتم</span></a>
       <a class="cat-card" href="#shop"><img src="necklace.jpg" alt="Gold necklaces in Dubai — قلائد ذهب"><span>Necklaces · قلائد</span></a>
       <a class="cat-card" href="#shop"><img src="bracelet.jpg" alt="Gold bracelets in Dubai — أساور ذهب"><span>Bracelets · أساور</span></a>
+      <a class="cat-card" href="#zero"><img src="bracelet.jpg" alt="Zero making charge gold jewellery Dubai — ذهب بدون مصنعية"><span>Zero Making Charge · بدون مصنعية</span></a>
       <a class="cat-card" href="#shop"><img src="earrings.jpg" alt="Gold earrings in Dubai — أقراط ذهب"><span>Earrings · أقراط</span></a>
     </div>
   </section>
@@ -152,11 +161,12 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
       <button onclick="filterCat('necklaces',this)">Necklaces</button>
       <button onclick="filterCat('bracelets',this)">Bracelets</button>
       <button onclick="filterCat('earrings',this)">Earrings</button>
+      <button onclick="filterCat('zero',this)">Zero Making Charge</button>
     </div>
   </section>
 
   <main class="grid" id="shop">
-    <article class="product" data-cat="rings">
+    <article class="product" data-zero="1" data-cat="rings">
       <img src="ring.jpg" alt="Gold diamond ring — خاتم ذهب بالألماس">
       <div class="info"><div class="cat">Rings</div><h3>Aurora Diamond Ring</h3><div class="ar">خاتم أورورا بالألماس</div>
       <p>18K gold ring with a brilliant-cut diamond. A timeless piece for engagements and everyday elegance.</p>
@@ -168,7 +178,7 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
       <p>Delicate 18K gold chain with a radiant pendant that catches the light with every movement.</p>
       <div class="row"><span class="price"><small>AED 1,890</small>AED 1,549</span><button onclick="add(this)">Add to cart</button></div></div>
     </article>
-    <article class="product" data-cat="bracelets">
+    <article class="product" data-zero="1" data-cat="bracelets">
       <img src="bracelet.jpg" alt="Gold bracelet — سوار ذهب">
       <div class="info"><div class="cat">Bracelets</div><h3>Riviera Gold Bracelet</h3><div class="ar">سوار ريفييرا الذهبي</div>
       <p>Sculpted 18K gold bracelet with a polished finish — refined alone, striking when stacked.</p>
@@ -181,7 +191,7 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
       <div class="row"><span class="price"><small>AED 1,640</small>AED 1,299</span><button onclick="add(this)">Add to cart</button></div></div>
     </article>
 
-    <article class="product" data-cat="rings">
+    <article class="product" data-zero="1" data-cat="rings">
       <img src="ring.jpg" alt="21K gold ring Dubai — خاتم ذهب عيار 21">
       <div class="info"><div class="cat">Rings · 21K</div><h3>Heritage 21K Gold Ring</h3><div class="ar">خاتم تراثي عيار 21</div>
       <p>Rich 21K gold ring with Arabic-inspired detailing — a Gulf classic for weddings and gifts.</p>
@@ -193,7 +203,7 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
       <p>Traditional 22K gold chain with certified purity — bridal weight, timeless shine.</p>
       <div class="row"><span class="price"><small>AED 3,250</small>AED 2,899</span><button onclick="add(this)">Add to cart</button></div></div>
     </article>
-    <article class="product" data-cat="bracelets">
+    <article class="product" data-zero="1" data-cat="bracelets">
       <img src="bracelet.jpg" alt="21K gold bangle bracelet UAE — غويشة ذهب عيار 21">
       <div class="info"><div class="cat">Bracelets · 21K</div><h3>Amira 21K Gold Bangle</h3><div class="ar">غويشة أميرة عيار 21</div>
       <p>Elegant 21K bangle made for stacking — the essential piece of every Gulf jewellery box.</p>
@@ -264,6 +274,12 @@ let n=0;
 function add(btn){n++;document.getElementById('count').textContent=n;btn.textContent='Added ✓';setTimeout(()=>btn.textContent='Add to cart',1400);}
 
 function filterCat(cat,btn){
+  if(cat==='zero'){
+    document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product').forEach(p=>{p.style.display=p.dataset.zero?'':'none';});
+    return;
+  }
   document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   document.querySelectorAll('.product').forEach(p=>{
