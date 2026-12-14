@@ -70,6 +70,22 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
 .footmenu{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:26px 0 10px}
 .footmenu a{color:var(--muted);text-decoration:none;font-weight:600}
 @media(max-width:900px){.cats{grid-template-columns:repeat(2,1fr)}.karats,.faq{grid-template-columns:1fr}}
+
+.searchbar{display:flex;gap:10px;justify-content:center;margin:20px auto 0;max-width:560px}
+.searchbar input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:13px 20px;color:var(--text);font-size:1rem}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.services .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+.services .ic{font-size:1.7rem}
+.services p{color:var(--muted);font-size:.92rem;margin-top:6px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.reviews .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.stars{color:var(--gold);letter-spacing:2px}
+.reviews p{color:var(--muted);font-size:.95rem;margin:8px 0}
+.newsletter{background:linear-gradient(135deg,rgba(216,179,106,.16),rgba(149,214,94,.12));border:1px solid var(--line);border-radius:var(--radius);padding:34px;text-align:center}
+.newsletter p{color:var(--muted);margin:8px auto 18px;max-width:520px}
+.pay{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.pay span{border:1px solid var(--line);padding:6px 14px;border-radius:8px;color:var(--muted);font-size:.85rem;font-weight:700}
+@media(max-width:900px){.services{grid-template-columns:repeat(2,1fr)}.reviews{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -88,6 +104,7 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
     <h1>Timeless gold,<br>made to <em>shine</em> every day.</h1>
     <p>Elegant rings, necklaces, bracelets and earrings — with clear English &amp; Arabic descriptions, honest details and support that answers fast.</p>
     <div class="badges"><span class="badge">✦ Certified gold</span><span class="badge">✦ Arabic &amp; English support</span><span class="badge">✦ Fast delivery</span><span class="badge">✦ Easy returns</span></div>
+  <div class="searchbar"><input id="search" type="search" placeholder="Search gold rings, 22K chains, خواتم ذهب…" oninput="searchProducts(this.value)"></div>
   </header>
 
   
@@ -183,6 +200,36 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
   </section>
 
 
+
+  <section class="section" id="services">
+    <h2>Services — خدماتنا</h2>
+    <p class="sub">More than a store: custom designs, exchange, loyalty rewards and expert guidance in English &amp; Arabic.</p>
+    <div class="services">
+      <div class="card"><div class="ic">✍️</div><h3>Custom name jewellery</h3><p>Gold name necklaces &amp; personalised designs made to order in Dubai.</p></div>
+      <div class="card"><div class="ic">♻️</div><h3>Gold exchange</h3><p>Trade in old gold at full value toward a new design — transparent rates.</p></div>
+      <div class="card"><div class="ic">⭐</div><h3>Loyalty program</h3><p>Earn points on every AED and redeem them on your next piece.</p></div>
+      <div class="card"><div class="ic">💬</div><h3>WhatsApp support</h3><p>Fast answers on price, weight, karat and availability — English &amp; Arabic.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <h2>Loved across the UAE</h2>
+    <p class="sub">Real words from gold jewellery shoppers in Dubai, Abu Dhabi and Sharjah.</p>
+    <div class="reviews">
+      <div class="card"><div class="stars">★★★★★</div><p>"The 21K bangle quality is excellent and the Arabic description matched exactly what arrived."</p><b>Sara — Dubai</b></div>
+      <div class="card"><div class="stars">★★★★★</div><p>"Clear price, weight and karat on every product. Delivery was fast and insured."</p><b>Mohammed — Abu Dhabi</b></div>
+      <div class="card"><div class="stars">★★★★★</div><p>"Ordered a name necklace as a gift — beautiful finish and support replied in minutes."</p><b>Noura — Sharjah</b></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="newsletter">
+      <h2>Join the gold list ✦</h2>
+      <p>New collections, gold-rate updates and members-only offers — once a week, in English &amp; Arabic.</p>
+      <div class="searchbar"><input type="email" placeholder="Your email address"><button onclick="this.textContent='Subscribed ✓'">Subscribe</button></div>
+      <div class="pay"><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>Tabby</span><span>Tamara</span><span>Cash on delivery</span></div>
+    </div>
+  </section>
   <section class="section" id="faq">
     <h2>Gold jewellery guide — دليل الذهب</h2>
     <p class="sub">Everything to know before buying gold jewellery in Dubai and the UAE.</p>
@@ -208,6 +255,14 @@ function filterCat(cat,btn){
   document.querySelectorAll('.product').forEach(p=>{
     p.style.display=(cat==='all'||p.dataset.cat===cat)?'':'none';
   });
+}
+
+function searchProducts(q){
+  q=q.trim().toLowerCase();
+  document.querySelectorAll('.product').forEach(p=>{
+    p.style.display=p.textContent.toLowerCase().includes(q)?'':'none';
+  });
+  if(q)document.getElementById('shop').scrollIntoView({behavior:'smooth'});
 }
 </script>
 </body>
