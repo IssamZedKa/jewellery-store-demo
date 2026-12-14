@@ -141,7 +141,7 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 <a href="#shop" onclick="showCat('sets')">Sets</a>
 <a href="#shop" onclick="showCat('bars')">Gold Bars</a>
 <a href="#shop" onclick="showCat('zero')">Zero Making Charge</a>
-<a href="#shop" onclick="showCat('bangles')">Bangles</a><a href="#shop" onclick="showCat('sets')">Sets</a><a href="#shop" onclick="showCat('bars')">Gold Bars</a><a href="#karat">Shop by Karat</a><a href="#services">Services</a><a href="#payment">Payment</a><a href="#faq">Gold Guide</a>
+<a href="#karat">Shop by Karat</a><a href="#services">Services</a><a href="#payment">Payment</a><a href="#faq">Gold Guide</a>
 </nav></div>
 <style>#drawer.open{display:block!important}</style>
 <div id="cartDrawer" style="display:none;position:fixed;top:0;right:0;height:100%;width:min(360px,90vw);background:#101613;z-index:100;padding:24px;box-shadow:-4px 0 30px rgba(0,0,0,.5);overflow:auto">
@@ -427,6 +427,28 @@ function renderCat(){
   const count=document.getElementById('catCount'); if(count)count.textContent=list.length+' products';
 }
 function showCat(c){currentCat=c;shown=24;document.querySelectorAll('.wrap > section, .wrap > header, .wrap > main').forEach(el=>{if(el.id!=='shop'&&el.id!=='collections')el.style.display='none'});document.getElementById('shop').style.display='grid';document.getElementById('collections').style.display='block';document.getElementById('drawer').classList.remove('open');
-  const t=document.getElementById('catTitle'); if(t)t.textContent={all:'All Products — كل المنتجات',rings:'Gold Rings in Dubai — خواتم ذهب في دبي',necklaces:'Gold Necklaces in Dubai — قلائد ذهب في دبي',bracelets:'Gold Bracelets in Dubai — أساور ذهب في دبي',earrings:'Gold Earrings in Dubai — أقراط ذهب في دبي',zero:'Zero Making Charge</script>
+const titles={all:'All Products',rings:'Gold Rings in Dubai',necklaces:'Gold Necklaces in Dubai',bracelets:'Gold Bracelets in Dubai',earrings:'Gold Earrings in Dubai',bangles:'Gold Bangles in Dubai',sets:'Gold Sets in Dubai',bars:'Gold Bars in Dubai',zero:'Zero Making Charge'};
+const t=document.getElementById('catTitle');if(t)t.textContent=titles[c]||'Collection';
+renderCat();window.scrollTo({top:0,behavior:'smooth'});}
+document.addEventListener('DOMContentLoaded',()=>{
+const sec=document.getElementById('collections');const h=sec.querySelector('h2');if(h)h.id='catTitle';
+const back=document.createElement('button');back.textContent='\u2190 Back to Collections';back.onclick=()=>{document.querySelectorAll('.wrap > section, .wrap > header, .wrap > main').forEach(el=>el.style.display='');sec.style.display='none';document.getElementById('shop').style.display='none';window.scrollTo({top:0,behavior:'smooth'})};
+h.before(back);const p=document.createElement('p');p.id='catCount';p.className='sub';h.after(p);
+sec.style.display='none';document.getElementById('shop').style.display='none';});
+let PM=null;
+function openProduct(name,k,cat,price,img,ar){PM={name,price};
+document.title=name+' in Dubai, UAE | Buy '+k+' Gold Online \u2014 Lumi\u00e8re Jewellery';
+let m=document.querySelector('meta[name="description"]');if(m)m.content='Buy '+name+' online in Dubai, UAE. Certified '+k+' hallmarked gold, best gold price, zero making charge, fast insured delivery. AED '+price.toLocaleString();
+document.getElementById('pmImg').src=img||'ring-white.jpg';
+document.getElementById('pmTitle').textContent=name;
+document.getElementById('pmAr').textContent=ar||'';
+document.getElementById('pmPrice').textContent='AED '+price.toLocaleString();
+const styles=['hand-finished','polished','engraved','minimal','bridal','everyday','gift-ready','heritage-inspired'];const st=styles[price%styles.length];
+document.getElementById('pmDesc').textContent='Unique '+st+' design \u2014 hand-finished certified '+k+' gold with hallmarked purity, clear weight and VAT invoice. Buy gold jewellery online in Dubai & UAE with best gold price, fast insured delivery, zero making charge offers, Tabby/Tamara installments and Arabic & English support.';
+document.getElementById('pmDescAr').textContent='\u062a\u0635\u0645\u064a\u0645 \u0641\u0631\u064a\u062f \u0645\u0646 \u0627\u0644\u0630\u0647\u0628 \u0639\u064a\u0627\u0631 '+k.slice(0,2)+' \u0645\u0639 \u0646\u0642\u0627\u0621 \u0645\u0639\u062a\u0645\u062f \u0648\u0648\u0632\u0646 \u0648\u0627\u0636\u062d \u0648\u0641\u0627\u062a\u0648\u0631\u0629 \u0636\u0631\u064a\u0628\u0629 \u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u0645\u0636\u0627\u0641\u0629. \u0634\u0631\u0627\u0621 \u0645\u062c\u0648\u0647\u0631\u0627\u062a \u0630\u0647\u0628 \u0623\u0648\u0646\u0644\u0627\u064a\u0646 \u0641\u064a \u062f\u0628\u064a \u0648\u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a \u0628\u0623\u0641\u0636\u0644 \u0633\u0639\u0631 \u0630\u0647\u0628 \u0648\u062a\u0648\u0635\u064a\u0644 \u0633\u0631\u064a\u0639 \u0645\u0624\u0645\u0651\u0646 \u0648\u0639\u0631\u0648\u0636 \u0628\u062f\u0648\u0646 \u0645\u0635\u0646\u0639\u064a\u0629.';
+document.getElementById('productModal').style.display='block';if(navigator.vibrate)navigator.vibrate(20);}
+function pmLang(l){document.getElementById('pmEn').style.display=l==='en'?'block':'none';document.getElementById('pmArBox').style.display=l==='ar'?'block':'none';if(navigator.vibrate)navigator.vibrate(15);}
+function addFromModal(){if(!PM)return;CART.push(PM);document.getElementById('count').textContent=CART.length;document.getElementById('productModal').style.display='none';if(navigator.vibrate)navigator.vibrate(35);openCart();}
+</script>
 </body>
 </html>
