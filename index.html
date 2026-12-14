@@ -151,7 +151,8 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 <button onclick="document.getElementById('productModal').style.display='none'" style="float:right;background:none;border:none;font-size:1.4rem;cursor:pointer">✕</button>
 <img id="pmImg" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px">
 <h2 id="pmTitle"></h2><p id="pmAr"></p><p id="pmPrice" style="font-weight:800;font-size:1.2rem"></p>
-<h3>English</h3><p id="pmDesc"></p><h3>العربية</h3><p id="pmDescAr" dir="rtl" style="text-align:right"></p>
+<div style="display:flex;gap:8px;margin:14px 0"><button onclick="pmLang('en')">English</button><button onclick="pmLang('ar')">العربية</button></div>
+<div id="pmEn"><p id="pmDesc"></p></div><div id="pmArBox" style="display:none"><p id="pmDescAr" dir="rtl" style="text-align:right"></p></div>
 <ul><li>✅ Certified hallmarked gold purity</li><li>⚖️ Clear weight & VAT invoice</li><li>🚚 Fast insured delivery Dubai & UAE</li><li>💳 Tabby / Tamara installments</li><li>🏷️ Zero making charge offers</li><li>💬 Arabic & English support</li></ul>
 <button onclick="addFromModal()" style="width:100%;padding:15px">Add to cart — أضف إلى السلة</button>
 </div></div>
@@ -443,6 +444,7 @@ function openProduct(name,k,cat,price,img,ar){
   document.getElementById('pmDescAr').textContent='تصميم فريد من الذهب عيار '+k.slice(0,2)+' مع نقاء معتمد ووزن واضح وفاتورة ضريبة القيمة المضافة. شراء مجوهرات ذهب أونلاين في دبي والإمارات بأفضل سعر ذهب وتوصيل سريع مؤمّن وعروض بدون مصنعية ودفع بالتقسيط عبر تابي وتمارا ودعم بالعربية والإنجليزية.';document.getElementById('productModal').style.display='block';
   if(navigator.vibrate)navigator.vibrate(20);
 }
+function pmLang(l){document.getElementById('pmEn').style.display=l==='en'?'block':'none';document.getElementById('pmArBox').style.display=l==='ar'?'block':'none';if(navigator.vibrate)navigator.vibrate(15);}
 function addFromModal(){if(!PM)return;CART.push(PM);document.getElementById('count').textContent=CART.length;document.getElementById('productModal').style.display='none';if(navigator.vibrate)navigator.vibrate(35);openCart();}
 </script>
 </body>
