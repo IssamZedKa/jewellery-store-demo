@@ -164,7 +164,7 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 
 <div id="productModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:120;overflow:auto;padding:20px">
 <div style="max-width:640px;margin:30px auto;background:#fff;color:#222;border-radius:20px;padding:22px">
-<button onclick="document.getElementById('productModal').style.display='none'" style="float:right;background:none;border:none;font-size:1.4rem;cursor:pointer">✕</button>
+<button onclick="document.getElementById('productModal').style.display='none';try{history.replaceState(null,'','#'+(localStorage.getItem('lumiereCat')||''))}catch(e){}" style="float:right;background:none;border:none;font-size:1.4rem;cursor:pointer">✕</button>
 <img id="pmImg" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px">
 <h2 id="pmTitle"></h2><p id="pmAr" dir="rtl" style="display:none;text-align:right"></p><p id="pmPrice" style="font-weight:800;font-size:1.2rem"></p>
 <div style="display:flex;gap:8px;margin:14px 0"><button onclick="pmLang('en')">English</button><button onclick="pmLang('ar')">العربية</button></div>
