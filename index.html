@@ -110,6 +110,12 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 
 @media(max-width:899px){.product img{height:calc((100vw - 70px)/2)!important}}
 .product img{object-fit:cover!important}
+
+.product img{object-fit:contain!important;background:#fff;padding:8px;box-sizing:border-box}
+.product .info{padding:10px}
+.product h3{font-size:.88rem}
+.price{font-size:.95rem;white-space:nowrap}
+.row button{padding:8px 10px;font-size:.8rem;border-radius:999px}
 </style>
 
 <link rel="canonical" href="https://issamzedka.github.io/jewellery-store-demo/">
@@ -126,15 +132,15 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 <button onclick="document.getElementById('drawer').classList.remove('open')" style="float:right;background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer">✕</button>
 <h3 style="color:var(--gold)">Lumière Jewellery</h3>
 <nav style="display:flex;flex-direction:column;gap:16px;margin-top:20px;font-size:1.05rem">
-<a href="#shop" onclick="showCat('all')">Catalogue — الكتالوج</a>
-<a href="#shop" onclick="showCat('rings')">Gold Rings — خواتم ذهب</a>
-<a href="#shop" onclick="showCat('necklaces')">Necklaces — قلائد</a>
-<a href="#shop" onclick="showCat('bracelets')">Bracelets — أساور</a>
-<a href="#shop" onclick="showCat('earrings')">Earrings — أقراط</a>
-<a href="#shop" onclick="showCat('bangles')">Bangles — غوايش</a>
-<a href="#shop" onclick="showCat('sets')">Sets — أطقم</a>
-<a href="#shop" onclick="showCat('bars')">Gold Bars — سبائك ذهب</a>
-<a href="#shop" onclick="showCat('zero')">Zero Making Charge — بدون مصنعية</a>
+<a href="#shop" onclick="showCat('all')">Catalogue</a>
+<a href="#shop" onclick="showCat('rings')">Gold Rings</a>
+<a href="#shop" onclick="showCat('necklaces')">Necklaces</a>
+<a href="#shop" onclick="showCat('bracelets')">Bracelets</a>
+<a href="#shop" onclick="showCat('earrings')">Earrings</a>
+<a href="#shop" onclick="showCat('bangles')">Bangles</a>
+<a href="#shop" onclick="showCat('sets')">Sets</a>
+<a href="#shop" onclick="showCat('bars')">Gold Bars</a>
+<a href="#shop" onclick="showCat('zero')">Zero Making Charge</a>
 <a href="#shop" onclick="showCat('bangles')">Bangles</a><a href="#shop" onclick="showCat('sets')">Sets</a><a href="#shop" onclick="showCat('bars')">Gold Bars</a><a href="#karat">Shop by Karat</a><a href="#services">Services</a><a href="#payment">Payment</a><a href="#faq">Gold Guide</a>
 </nav></div>
 <style>#drawer.open{display:block!important}</style>
@@ -416,37 +422,11 @@ function renderCat(){
   const grid=document.querySelector('.grid'); if(!grid)return;
   let list=CATALOG.filter(x=>currentCat==='all'||x.cat===currentCat||(currentCat==='zero'&&x.zero));
   const head=document.querySelector('#shop h2')||document.querySelector('.section h2');
-  grid.innerHTML=list.slice(0,shown).map(x=>`<article class="product"><img onclick="openProduct('${x.name}','${x.k}','${x.cat}',${x.price},'${x.img}','${x.ar}')" style="cursor:pointer" src="${x.img}" alt="${x.name} Dubai — ${x.ar}" loading="lazy" decoding="async" width="500" height="500" style="object-position:${20+(x.price%60)}% 50%"><div class="info"><span class="tag">${x.cat} · ${x.k}${x.zero?' · Zero Making Charge':''}</span><h3 onclick="openProduct('${x.name}','${x.k}','${x.cat}',${x.price},'${x.img}','${x.ar}')" style="cursor:pointer">${x.name}</h3><div class="row"><span class="price"><s>AED ${x.was.toLocaleString()}</s> AED ${x.price.toLocaleString()}</span><button onclick="add(this)">Add to cart</button></div></div></article>`).join('')
+  grid.innerHTML=list.slice(0,shown).map(x=>`<article class="product"><img onclick="openProduct('${x.name}','${x.k}','${x.cat}',${x.price},'${x.img}','${x.ar}')" style="cursor:pointer" src="${x.img}" alt="${x.name} Dubai — ${x.ar}" loading="lazy" decoding="async" width="500" height="500"><div class="info"><span class="tag">${x.cat} · ${x.k}${x.zero?' · Zero Making Charge':''}</span><h3 onclick="openProduct('${x.name}','${x.k}','${x.cat}',${x.price},'${x.img}','${x.ar}')" style="cursor:pointer">${x.name}</h3><div class="row"><span class="price">AED ${x.price.toLocaleString()}</span><button onclick="add(this)">Add to cart</button></div></div></article>`).join('')
   + (list.length>shown?`<div style="grid-column:1/-1;text-align:center"><button onclick="shown+=24;renderCat()" style="padding:14px 28px">Load more (${list.length-shown} more)</button></div>`:'');
   const count=document.getElementById('catCount'); if(count)count.textContent=list.length+' products';
 }
 function showCat(c){currentCat=c;shown=24;document.querySelectorAll('.wrap > section, .wrap > header, .wrap > main').forEach(el=>{if(el.id!=='shop'&&el.id!=='collections')el.style.display='none'});document.getElementById('shop').style.display='grid';document.getElementById('collections').style.display='block';document.getElementById('drawer').classList.remove('open');
-  const t=document.getElementById('catTitle'); if(t)t.textContent={all:'All Products — كل المنتجات',rings:'Gold Rings in Dubai — خواتم ذهب في دبي',necklaces:'Gold Necklaces in Dubai — قلائد ذهب في دبي',bracelets:'Gold Bracelets in Dubai — أساور ذهب في دبي',earrings:'Gold Earrings in Dubai — أقراط ذهب في دبي',zero:'Zero Making Charge — بدون مصنعية',bangles:'Gold Bangles in Dubai — غوايش ذهب في دبي',sets:'Gold Sets in Dubai — أطقم ذهب في دبي',bars:'Gold Bars in Dubai — سبائك ذهب في دبي'}[c];
-  renderCat(); document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
-document.addEventListener('DOMContentLoaded',()=>{
-  const sec=document.getElementById('collections');
-  const h=sec.querySelector('h2'); if(h){h.id='catTitle';}
-  const back=document.createElement('button');back.textContent='← Back to Collections';back.onclick=()=>{document.querySelectorAll('.wrap > section, .wrap > header, .wrap > main').forEach(el=>el.style.display='');sec.style.display='none';document.getElementById('shop').style.display='none';window.scrollTo({top:0,behavior:'smooth'})};h.before(back);const p=document.createElement('p');p.id='catCount';p.className='sub';h.after(p);
-  sec.style.display='none';document.getElementById('shop').style.display='none';
-});
-
-
-let PM=null;
-function openProduct(name,k,cat,price,img,ar){
-  PM={name,price};
-  document.title=name+' in Dubai, UAE | Buy '+k+' Gold Online — Lumière Jewellery';
-  let m=document.querySelector('meta[name="description"]');
-  if(m)m.content='Buy '+name+' online in Dubai, UAE. Certified '+k+' hallmarked gold, best gold price, zero making charge offers, fast insured delivery, Tabby/Tamara installments. AED '+price.toLocaleString()+' — شراء ذهب أونلاين في دبي';
-  document.getElementById('pmImg').src=img||'ring-white.jpg';
-  document.getElementById('pmTitle').textContent=name;
-  document.getElementById('pmAr').textContent=ar||'';
-  document.getElementById('pmPrice').textContent='AED '+price.toLocaleString();
-  const styles=['hand-finished','polished','engraved','minimal','bridal','everyday','gift-ready','heritage-inspired'];const st=styles[price%styles.length];document.getElementById('pmDesc').textContent='Unique '+st+' design — hand-finished certified '+k+' gold '+cat+' with hallmarked purity, clear weight and VAT invoice. Buy gold jewellery online in Dubai & UAE with best gold price, fast insured delivery, zero making charge offers, Tabby/Tamara installments and Arabic & English support.';
-  document.getElementById('pmDescAr').textContent='تصميم فريد من الذهب عيار '+k.slice(0,2)+' مع نقاء معتمد ووزن واضح وفاتورة ضريبة القيمة المضافة. شراء مجوهرات ذهب أونلاين في دبي والإمارات بأفضل سعر ذهب وتوصيل سريع مؤمّن وعروض بدون مصنعية ودفع بالتقسيط عبر تابي وتمارا ودعم بالعربية والإنجليزية.';document.getElementById('productModal').style.display='block';
-  if(navigator.vibrate)navigator.vibrate(20);
-}
-function pmLang(l){document.getElementById('pmEn').style.display=l==='en'?'block':'none';document.getElementById('pmArBox').style.display=l==='ar'?'block':'none';if(navigator.vibrate)navigator.vibrate(15);}
-function addFromModal(){if(!PM)return;CART.push(PM);document.getElementById('count').textContent=CART.length;document.getElementById('productModal').style.display='none';if(navigator.vibrate)navigator.vibrate(35);openCart();}
-</script>
+  const t=document.getElementById('catTitle'); if(t)t.textContent={all:'All Products — كل المنتجات',rings:'Gold Rings in Dubai — خواتم ذهب في دبي',necklaces:'Gold Necklaces in Dubai — قلائد ذهب في دبي',bracelets:'Gold Bracelets in Dubai — أساور ذهب في دبي',earrings:'Gold Earrings in Dubai — أقراط ذهب في دبي',zero:'Zero Making Charge</script>
 </body>
 </html>
