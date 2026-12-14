@@ -491,7 +491,7 @@ while(n=walker.nextNode()){const t=n.textContent.trim();if(!t||t.includes('Lumi'
 if(LANG==='ar'){let v=n.textContent,o=v;v=v.split('Shopify').join('\u0001').split('Apple Pay').join('\u0002');Object.keys(TR).sort((a,b)=>b.length-a.length).forEach(k=>{v=v.split(k).join(TR[k])});v=v.split('\u0001').join('Shopify').split('\u0002').join('Apple Pay');if(v!==o){n._en=o;n.textContent=v;}}
 else if(LANG==='en'&&n._en){n.textContent=n._en;}}
 document.documentElement.dir=LANG==='ar'?'rtl':'ltr';const si=document.getElementById('search');if(si)si.placeholder=LANG==='ar'?'ابحث عن خواتم ذهب، سلاسل عيار 22…':'Search gold rings, 22K chains…';
-document.getElementById('langToggle').textContent=LANG==='en'?'EN | عربي':'عربي | EN';if(typeof renderCat==='function'&&document.getElementById('shop').style.display!=='none')renderCat();
+document.getElementById('langToggle').textContent=LANG==='en'?'EN | عربي':'عربي | EN';if(typeof showCat==='function'&&document.getElementById('shop').style.display!=='none'&&typeof currentCat!=='undefined')showCat(currentCat);
 if(navigator.vibrate)navigator.vibrate(20);}
 
 const INFO={
