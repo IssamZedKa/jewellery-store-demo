@@ -94,6 +94,13 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 .cart{transition:all .3s ease}.cart:hover{border-color:var(--gold)}
 @media(min-width:901px){.wrap{max-width:1180px}nav .links{gap:18px}}
 </style>
+
+<link rel="canonical" href="https://issamzedka.github.io/jewellery-store-demo/">
+<meta property="og:title" content="Lumière Jewellery — Gold Jewellery in Dubai, UAE">
+<meta property="og:description" content="Buy certified 18K 21K 22K gold rings, necklaces, bangles, sets and gold bars online in Dubai. Zero making charge, fast insured delivery, Arabic & English support.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Lumière Jewellery","description":"Gold jewellery in Dubai UAE — 18K 21K 22K rings necklaces bracelets bangles sets gold bars, zero making charge, fast delivery","areaServed":"AE","currenciesAccepted":"AED"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -350,7 +357,7 @@ function renderCat(){
   const grid=document.querySelector('.grid'); if(!grid)return;
   let list=CATALOG.filter(x=>currentCat==='all'||x.cat===currentCat||(currentCat==='zero'&&x.zero));
   const head=document.querySelector('#shop h2')||document.querySelector('.section h2');
-  grid.innerHTML=list.slice(0,shown).map(x=>`<article class="product"><img src="${x.img}" alt="${x.name} Dubai — ${x.ar}" loading="lazy"><div class="info"><span class="tag">${x.cat} · ${x.k}${x.zero?' · Zero Making Charge':''}</span><h3>${x.name}</h3><p>${x.ar}</p><p>Certified ${x.k} gold jewellery in Dubai, UAE — fast insured delivery, best gold price${x.zero?', zero making charge':''}.</p><p style="font-size:.85rem">⚖️ Certified weight & purity · VAT invoice · 4 interest-free payments</p><div class="row"><span class="price"><s>AED ${x.was.toLocaleString()}</s> AED ${x.price.toLocaleString()}</span><button onclick="add(this)">Add to cart</button></div></div></article>`).join('')
+  grid.innerHTML=list.slice(0,shown).map(x=>`<article class="product"><img src="${x.img}" alt="${x.name} Dubai — ${x.ar}" loading="lazy" decoding="async" width="800" height="800"><div class="info"><span class="tag">${x.cat} · ${x.k}${x.zero?' · Zero Making Charge':''}</span><h3>${x.name}</h3><p>${x.ar}</p><p>Hand-finished certified ${x.k} gold with hallmarked purity, clear weight and VAT invoice. Buy online in Dubai & UAE with fast insured delivery, best gold price${x.zero?', zero making charge — pay gold value only':''}, Tabby/Tamara installments and Arabic & English support.</p><p style="font-size:.85rem">⚖️ Certified weight & purity · VAT invoice · 4 interest-free payments</p><div class="row"><span class="price"><s>AED ${x.was.toLocaleString()}</s> AED ${x.price.toLocaleString()}</span><button onclick="add(this)">Add to cart</button></div></div></article>`).join('')
   + (list.length>shown?`<div style="grid-column:1/-1;text-align:center"><button onclick="shown+=24;renderCat()" style="padding:14px 28px">Load more (${list.length-shown} more)</button></div>`:'');
   const count=document.getElementById('catCount'); if(count)count.textContent=list.length+' products';
 }
