@@ -107,6 +107,9 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 .product .info{padding:12px}
 .product h3{font-size:.95rem;margin:6px 0}
 .product p{font-size:.8rem;color:#555;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+@media(max-width:899px){.product img{height:calc((100vw - 70px)/2)!important}}
+.product img{object-fit:cover!important}
 </style>
 
 <link rel="canonical" href="https://issamzedka.github.io/jewellery-store-demo/">
@@ -191,9 +194,9 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
       <a class="cat-card" href="#shop" onclick="showCat('bracelets')"><img src="bracelet.jpg" alt="Gold bracelets in Dubai — أساور ذهب"><span>Bracelets · أساور</span></a>
       <a class="cat-card" href="#shop" onclick="showCat('zero')"><img src="bracelet.jpg" alt="Zero making charge gold jewellery Dubai — ذهب بدون مصنعية"><span>Zero Making Charge · بدون مصنعية</span></a>
       <a class="cat-card" href="#shop" onclick="showCat('earrings')"><img src="earrings.jpg" alt="Gold earrings in Dubai — أقراط ذهب"><span>Earrings · أقراط</span></a>
-    <a class="cat-card" href="#shop" onclick="showCat('bangles')"><img src="bracelet.jpg" alt="Gold bangles in Dubai — غوايش ذهب"><span>Bangles · غوايش</span></a>
-      <a class="cat-card" href="#shop" onclick="showCat('sets')"><img src="necklace.jpg" alt="Gold sets in Dubai — أطقم ذهب"><span>Sets · أطقم</span></a>
-      <a class="cat-card" href="#shop" onclick="showCat('bars')"><img src="bracelet.jpg" alt="Gold bars in Dubai — سبائك ذهب"><span>Gold Bars · سبائك</span></a>
+    <a class="cat-card" href="#shop" onclick="showCat('bangles')"><img src="bangle.jpg" alt="Gold bangles in Dubai — غوايش ذهب"><span>Bangles · غوايش</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('sets')"><img src="set.jpg" alt="Gold sets in Dubai — أطقم ذهب"><span>Sets · أطقم</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('bars')"><img src="bar.jpg" alt="Gold bars in Dubai — سبائك ذهب"><span>Gold Bars · سبائك</span></a>
     </div>
   </section>
 
@@ -387,7 +390,7 @@ function searchProducts(q){
 
 const CATALOG=[];
 const styles=['Aurora','Luna','Riviera','Amira','Heritage','Classic','Éclat','Sahara','Noor','Zahra','Layl','Qamar','Shams','Ward','Yasmin','Faris','Dana','Layla','Omar','Sofia'];
-const types={rings:['Gold Ring','خاتم ذهب','ring.jpg'],necklaces:['Gold Necklace','قلادة ذهب','necklace.jpg'],bracelets:['Gold Bracelet','سوار ذهب','bracelet.jpg'],earrings:['Gold Earrings','أقراط ذهب','earrings.jpg'],bangles:['Gold Bangle','غويشة ذهب','bracelet.jpg'],sets:['Gold Set','طقم ذهب','necklace.jpg'],bars:['Gold Bar','سبيكة ذهب','bracelet.jpg']};
+const types={rings:['Gold Ring','خاتم ذهب','ring-white.jpg'],necklaces:['Gold Necklace','قلادة ذهب','necklace.jpg'],bracelets:['Gold Bracelet','سوار ذهب','bracelet.jpg'],earrings:['Gold Earrings','أقراط ذهب','earrings.jpg'],bangles:['Gold Bangle','غويشة ذهب','bangle.jpg'],sets:['Gold Set','طقم ذهب','set.jpg'],bars:['Gold Bar','سبيكة ذهب','bar.jpg']};
 const karats=['18K','21K','22K'];
 Object.keys(types).forEach(cat=>{
   for(let i=0;i<100;i++){
