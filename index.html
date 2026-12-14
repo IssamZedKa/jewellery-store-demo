@@ -101,19 +101,36 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 <meta property="og:type" content="website">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Lumière Jewellery","description":"Gold jewellery in Dubai UAE — 18K 21K 22K rings necklaces bracelets bangles sets gold bars, zero making charge, fast delivery","areaServed":"AE","currenciesAccepted":"AED"}
-function openProduct(name,k,cat,price){
-  document.title=name+' in Dubai, UAE | Buy '+k+' Gold Online — Lumière Jewellery';
-  let m=document.querySelector('meta[name="description"]');
-  if(m)m.content='Buy '+name+' online in Dubai, UAE. Certified '+k+' hallmarked gold, best gold price, fast insured delivery, Tabby/Tamara installments. AED '+price.toLocaleString()+' — شراء ذهب أونلاين في دبي مع توصيل سريع.';
-  if(navigator.vibrate)navigator.vibrate(20);
-  alert(name+'\n\nCertified '+k+' gold · AED '+price.toLocaleString()+'\nFast insured delivery in Dubai & UAE · VAT invoice · Zero making charge offers\n\nSEO title: '+document.title);
-}
 </script>
 </head>
 <body>
+
+<div id="drawer" style="display:none;position:fixed;top:0;left:0;height:100%;width:min(320px,85vw);background:#101613;z-index:99;padding:24px;box-shadow:4px 0 30px rgba(0,0,0,.5);overflow:auto">
+<button onclick="document.getElementById('drawer').classList.remove('open')" style="float:right;background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer">✕</button>
+<h3 style="color:var(--gold)">Lumière Jewellery</h3>
+<nav style="display:flex;flex-direction:column;gap:16px;margin-top:20px;font-size:1.05rem">
+<a href="#shop" onclick="showCat('all')">Catalogue — الكتالوج</a>
+<a href="#shop" onclick="showCat('rings')">Gold Rings — خواتم ذهب</a>
+<a href="#shop" onclick="showCat('necklaces')">Necklaces — قلائد</a>
+<a href="#shop" onclick="showCat('bracelets')">Bracelets — أساور</a>
+<a href="#shop" onclick="showCat('earrings')">Earrings — أقراط</a>
+<a href="#shop" onclick="showCat('bangles')">Bangles — غوايش</a>
+<a href="#shop" onclick="showCat('sets')">Sets — أطقم</a>
+<a href="#shop" onclick="showCat('bars')">Gold Bars — سبائك ذهب</a>
+<a href="#shop" onclick="showCat('zero')">Zero Making Charge — بدون مصنعية</a>
+<a href="#shop" onclick="showCat('bangles')">Bangles</a><a href="#shop" onclick="showCat('sets')">Sets</a><a href="#shop" onclick="showCat('bars')">Gold Bars</a><a href="#karat">Shop by Karat</a><a href="#services">Services</a><a href="#payment">Payment</a><a href="#faq">Gold Guide</a>
+</nav></div>
+<style>#drawer.open{display:block!important}</style>
+<div id="cartDrawer" style="display:none;position:fixed;top:0;right:0;height:100%;width:min(360px,90vw);background:#101613;z-index:100;padding:24px;box-shadow:-4px 0 30px rgba(0,0,0,.5);overflow:auto">
+<button onclick="document.getElementById('cartDrawer').style.display='none'" style="float:right;background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer">✕</button>
+<h3 style="color:var(--gold)">🛒 Your Cart — سلة التسوق</h3>
+<div id="cartItems" style="margin:18px 0;display:flex;flex-direction:column;gap:12px"></div>
+<p id="cartTotal" style="font-weight:800;font-size:1.1rem"></p>
+<a href="#payment" onclick="document.getElementById('cartDrawer').style.display='none'"><button style="width:100%;padding:14px">Checkout — إتمام الشراء</button></a>
+</div>
 <div class="wrap">
   <nav>
-    <div class="logo">Lumière<span>.</span></div>
+    <button id="burger" onclick="document.getElementById('drawer').classList.toggle('open')" style="font-size:1.5rem;background:none;border:none;color:var(--text);cursor:pointer" aria-label="Menu">☰</button><div class="logo">Lumière<span>.</span></div>
     <div class="links"><a href="#shop">Shop</a><a href="#why">Why us</a><span class="cart" onclick="openCart()" style="cursor:pointer">🛒 Cart · <b id="count">0</b></span></div>
   </nav>
   <div class="topbar">Today's gold rate reference · 22K <b>AED 512/g</b> · 21K <b>AED 489/g</b> · 18K <b>AED 419/g</b> · Certified gold · UAE delivery</div>
@@ -381,12 +398,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   renderCat();
 });
 
+
 function openProduct(name,k,cat,price){
   document.title=name+' in Dubai, UAE | Buy '+k+' Gold Online — Lumière Jewellery';
   let m=document.querySelector('meta[name="description"]');
-  if(m)m.content='Buy '+name+' online in Dubai, UAE. Certified '+k+' hallmarked gold, best gold price, fast insured delivery, Tabby/Tamara installments. AED '+price.toLocaleString()+' — شراء ذهب أونلاين في دبي مع توصيل سريع.';
+  if(m)m.content='Buy '+name+' online in Dubai, UAE. Certified '+k+' hallmarked gold, best gold price, fast insured delivery, Tabby/Tamara installments. AED '+price.toLocaleString();
   if(navigator.vibrate)navigator.vibrate(20);
-  alert(name+'\n\nCertified '+k+' gold · AED '+price.toLocaleString()+'\nFast insured delivery in Dubai & UAE · VAT invoice · Zero making charge offers\n\nSEO title: '+document.title);
+  alert(name+'\n\nCertified '+k+' gold · AED '+price.toLocaleString()+'\nFast insured delivery in Dubai & UAE · VAT invoice');
 }
 </script>
 </body>
