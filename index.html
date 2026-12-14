@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière Jewellery — Gold Rings, Necklaces, Bracelets & Earrings</title>
+<meta name="description" content="Shop elegant gold jewellery: diamond rings, necklaces, bracelets and earrings with Arabic & English product descriptions, optimized listings and fast support.">
+<style>
+:root{--bg:#0a0b0e;--card:#14161c;--line:rgba(255,255,255,.09);--text:#f4f5f7;--muted:#a7adb8;--green:#95d65e;--gold:#d8b36a;--radius:22px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(149,214,94,.14),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(216,179,106,.10),transparent 60%),var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 70px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0;flex-wrap:wrap;gap:12px}
+.logo{font-size:1.5rem;font-weight:800}.logo span{color:var(--gold)}
+nav .links{display:flex;gap:20px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-weight:600}nav a:hover{color:var(--text)}
+.cart{background:var(--card);border:1px solid var(--line);padding:9px 18px;border-radius:999px;font-weight:700}
+.cart b{color:var(--green)}
+.hero{text-align:center;padding:56px 20px 44px}
+.hero .kicker{color:var(--gold);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.08;letter-spacing:-.02em;margin:14px 0}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:var(--muted);max-width:620px;margin:0 auto}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.badge{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:7px 16px;border-radius:999px;font-size:.88rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+.product{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .35s,border-color .35s}
+.product:hover{transform:translateY(-5px);border-color:rgba(216,179,106,.45)}
+.product img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.info{padding:18px}
+.info .cat{color:var(--green);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.info h3{margin:6px 0 2px;font-size:1.08rem}
+.info .ar{color:var(--muted);font-size:.92rem}
+.info p{color:var(--muted);font-size:.92rem;margin:8px 0 14px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:800;font-size:1.12rem}.price small{color:var(--muted);text-decoration:line-through;font-weight:500;font-size:.85rem;margin-right:6px}
+button{background:var(--green);color:#0c1407;border:0;padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer;transition:transform .25s}
+button:hover{transform:translateY(-2px)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.why .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.why h3{margin-bottom:6px}.why p{color:var(--muted);font-size:.95rem}
+footer{text-align:center;color:var(--muted);margin-top:54px;font-size:.92rem}
+footer a{color:var(--green);text-decoration:none;font-weight:700}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">Lumière<span>.</span></div>
+    <div class="links"><a href="#shop">Shop</a><a href="#why">Why us</a><span class="cart">Cart · <b id="count">0</b></span></div>
+  </nav>
+
+  <header class="hero">
+    <div class="kicker">Gold Jewellery · Dubai — Casablanca</div>
+    <h1>Timeless gold,<br>made to <em>shine</em> every day.</h1>
+    <p>Elegant rings, necklaces, bracelets and earrings — with clear English &amp; Arabic descriptions, honest details and support that answers fast.</p>
+    <div class="badges"><span class="badge">✦ Certified gold</span><span class="badge">✦ Arabic &amp; English support</span><span class="badge">✦ Fast delivery</span><span class="badge">✦ Easy returns</span></div>
+  </header>
+
+  <main class="grid" id="shop">
+    <article class="product">
+      <img src="ring.jpg" alt="Gold diamond ring — خاتم ذهب بالألماس">
+      <div class="info"><div class="cat">Rings</div><h3>Aurora Diamond Ring</h3><div class="ar">خاتم أورورا بالألماس</div>
+      <p>18K gold ring with a brilliant-cut diamond. A timeless piece for engagements and everyday elegance.</p>
+      <div class="row"><span class="price"><small>AED 2,450</small>AED 1,999</span><button onclick="add(this)">Add to cart</button></div></div>
+    </article>
+    <article class="product">
+      <img src="necklace.jpg" alt="Gold pendant necklace — قلادة ذهب">
+      <div class="info"><div class="cat">Necklaces</div><h3>Luna Pendant Necklace</h3><div class="ar">قلادة لونا الذهبية</div>
+      <p>Delicate 18K gold chain with a radiant pendant that catches the light with every movement.</p>
+      <div class="row"><span class="price"><small>AED 1,890</small>AED 1,549</span><button onclick="add(this)">Add to cart</button></div></div>
+    </article>
+    <article class="product">
+      <img src="bracelet.jpg" alt="Gold bracelet — سوار ذهب">
+      <div class="info"><div class="cat">Bracelets</div><h3>Riviera Gold Bracelet</h3><div class="ar">سوار ريفييرا الذهبي</div>
+      <p>Sculpted 18K gold bracelet with a polished finish — refined alone, striking when stacked.</p>
+      <div class="row"><span class="price"><small>AED 2,150</small>AED 1,799</span><button onclick="add(this)">Add to cart</button></div></div>
+    </article>
+    <article class="product">
+      <img src="earrings.jpg" alt="Gold diamond earrings — أقراط ذهب بالألماس">
+      <div class="info"><div class="cat">Earrings</div><h3>Éclat Diamond Earrings</h3><div class="ar">أقراط إكلا بالألماس</div>
+      <p>Gold drop earrings with sparkling diamonds, designed to elevate evening and occasion looks.</p>
+      <div class="row"><span class="price"><small>AED 1,640</small>AED 1,299</span><button onclick="add(this)">Add to cart</button></div></div>
+    </article>
+  </main>
+
+  <section class="why" id="why">
+    <div class="card"><h3>Optimized listings</h3><p>SEO titles, meta descriptions and keyword-rich copy in English &amp; Arabic — built to be found on Google.</p></div>
+    <div class="card"><h3>Clean product photography</h3><p>Consistent, retouched product images on a signature dark background that makes gold stand out.</p></div>
+    <div class="card"><h3>Customer-first support</h3><p>Fast answers on sizing, pricing and availability by chat, email and messaging — in English &amp; Arabic.</p></div>
+  </section>
+
+  <footer>
+    <p>Lumière Jewellery — concept store designed &amp; built by <a href="https://issamzedka.github.io/issam-services/">Issam</a> · Shopify listings, Arabic descriptions &amp; SEO</p>
+  </footer>
+</div>
+<script>
+let n=0;
+function add(btn){n++;document.getElementById('count').textContent=n;btn.textContent='Added ✓';setTimeout(()=>btn.textContent='Add to cart',1400);}
+</script>
+</body>
+</html>
