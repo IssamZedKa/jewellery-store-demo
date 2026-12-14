@@ -145,6 +145,16 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 <p id="cartTotal" style="font-weight:800;font-size:1.1rem"></p>
 <a href="#payment" onclick="document.getElementById('cartDrawer').style.display='none'"><button style="width:100%;padding:14px">Checkout — إتمام الشراء</button></a>
 </div>
+
+<div id="productModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:120;overflow:auto;padding:20px">
+<div style="max-width:640px;margin:30px auto;background:#fff;color:#222;border-radius:20px;padding:22px">
+<button onclick="document.getElementById('productModal').style.display='none'" style="float:right;background:none;border:none;font-size:1.4rem;cursor:pointer">✕</button>
+<img id="pmImg" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px">
+<h2 id="pmTitle"></h2><p id="pmAr"></p><p id="pmPrice" style="font-weight:800;font-size:1.2rem"></p>
+<p id="pmDesc"></p>
+<ul><li>✅ Certified hallmarked gold purity</li><li>⚖️ Clear weight & VAT invoice</li><li>🚚 Fast insured delivery Dubai & UAE</li><li>💳 Tabby / Tamara installments</li><li>🏷️ Zero making charge offers</li><li>💬 Arabic & English support</li></ul>
+<button onclick="addFromModal()" style="width:100%;padding:15px">Add to cart — أضف إلى السلة</button>
+</div></div>
 <div class="wrap">
   <nav>
     <button id="burger" onclick="document.getElementById('drawer').classList.toggle('open')" style="font-size:1.5rem;background:none;border:none;color:var(--text);cursor:pointer" aria-label="Menu">☰</button><div class="logo">Lumière<span>.</span></div>
@@ -404,7 +414,7 @@ function renderCat(){
   const grid=document.querySelector('.grid'); if(!grid)return;
   let list=CATALOG.filter(x=>currentCat==='all'||x.cat===currentCat||(currentCat==='zero'&&x.zero));
   const head=document.querySelector('#shop h2')||document.querySelector('.section h2');
-  grid.innerHTML=list.slice(0,shown).map(x=>`<article class="product"><img src="${x.img}" alt="${x.name} Dubai — ${x.ar}" loading="lazy" decoding="async" width="500" height="500" style="object-position:${20+(x.price%60)}% 50%"><div class="info"><span class="tag">${x.cat} · ${x.k}${x.zero?' · Zero Making Charge':''}</span><h3 onclick="openProduct('${x.name}','${x.k}','${x.cat}',${x.price})" style="cursor:pointer">${x.name}</h3><p>${x.ar}</p><p>Hand-finished certified ${x.k} gold with hallmarked purity, clear weight and VAT invoice. Buy online in Dubai & UAE with fast insured delivery, best gold price${x.zero?', zero making charge — pay gold value only':''}, Tabby/Tamara installments and Arabic & English support.</p><p style="font-size:.85rem">⚖️ Certified weight & purity · VAT invoice · 4 interest-free payments</p><div class="row"><span class="price"><s>AED ${x.was.toLocaleString()}</s> AED ${x.price.toLocaleString()}</span><button onclick="add(this)">Add to cart</button></div></div></article>`).join('')
+  grid.innerHTML=list.slice(0,shown).map(x=>`<article class="product"><img onclick="openProduct('${x.name}','${x.k}','${x.cat}',${x.price},'${x.img}','${x.ar}')" style="cursor:pointer" src="${x.img}" alt="${x.name} Dubai — ${x.ar}" loading="lazy" decoding="async" width="500" height="500" style="object-position:${20+(x.price%60)}% 50%"><div class="info"><span class="tag">${x.cat} · ${x.k}${x.zero?' · Zero Making Charge':''}</span><h3 onclick="openProduct('${x.name}','${x.k}','${x.cat}',${x.price})" style="cursor:pointer">${x.name}</h3><div class="row"><span class="price"><s>AED ${x.was.toLocaleString()}</s> AED ${x.price.toLocaleString()}</span><button onclick="add(this)">Add to cart</button></div></div></article>`).join('')
   + (list.length>shown?`<div style="grid-column:1/-1;text-align:center"><button onclick="shown+=24;renderCat()" style="padding:14px 28px">Load more (${list.length-shown} more)</button></div>`:'');
   const count=document.getElementById('catCount'); if(count)count.textContent=list.length+' products';
 }
@@ -419,13 +429,21 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 
-function openProduct(name,k,cat,price){
+let PM=null;
+function openProduct(name,k,cat,price,img,ar){
+  PM={name,price};
   document.title=name+' in Dubai, UAE | Buy '+k+' Gold Online — Lumière Jewellery';
   let m=document.querySelector('meta[name="description"]');
-  if(m)m.content='Buy '+name+' online in Dubai, UAE. Certified '+k+' hallmarked gold, best gold price, fast insured delivery, Tabby/Tamara installments. AED '+price.toLocaleString();
+  if(m)m.content='Buy '+name+' online in Dubai, UAE. Certified '+k+' hallmarked gold, best gold price, zero making charge offers, fast insured delivery, Tabby/Tamara installments. AED '+price.toLocaleString()+' — شراء ذهب أونلاين في دبي';
+  document.getElementById('pmImg').src=img||'ring-white.jpg';
+  document.getElementById('pmTitle').textContent=name;
+  document.getElementById('pmAr').textContent=ar||'';
+  document.getElementById('pmPrice').textContent='AED '+price.toLocaleString();
+  document.getElementById('pmDesc').textContent='Hand-finished certified '+k+' gold '+cat+' with hallmarked purity, clear weight and VAT invoice. Buy gold jewellery online in Dubai & UAE with best gold price, fast insured delivery, zero making charge offers, Tabby/Tamara installments and Arabic & English support. مجوهرات ذهب عيار '+k.slice(0,2)+' في دبي — توصيل سريع وأفضل سعر.';
+  document.getElementById('productModal').style.display='block';
   if(navigator.vibrate)navigator.vibrate(20);
-  alert(name+'\n\nCertified '+k+' gold · AED '+price.toLocaleString()+'\nFast insured delivery in Dubai & UAE · VAT invoice');
 }
+function addFromModal(){if(!PM)return;CART.push(PM);document.getElementById('count').textContent=CART.length;document.getElementById('productModal').style.display='none';if(navigator.vibrate)navigator.vibrate(35);openCart();}
 </script>
 </body>
 </html>
