@@ -93,7 +93,7 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
 <div class="wrap">
   <nav>
     <div class="logo">Lumière<span>.</span></div>
-    <div class="links"><a href="#shop">Shop</a><a href="#why">Why us</a><button id="langBtn" onclick="toggleLang()" style="background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)" title="Language / اللغة">🌐 عربي</button><span class="cart">Cart · <b id="count">0</b></span></div>
+    <div class="links"><a href="#shop">Shop</a><a href="#why">Why us</a><span class="cart">Cart · <b id="count">0</b></span></div>
   </nav>
   <div class="topbar">Today's gold rate reference · 22K <b>AED 512/g</b> · 21K <b>AED 489/g</b> · 18K <b>AED 419/g</b> · Certified gold · UAE delivery</div>
   <nav class="menu">
@@ -327,39 +327,6 @@ function searchProducts(q){
   if(q)document.getElementById('shop').scrollIntoView({behavior:'smooth'});
 }
 
-const AR={
-"Shop":"تسوق","Why us":"لماذا نحن","Catalogue":"الكتالوج","Gold Rings":"خواتم ذهب","Necklaces":"قلائد","Bracelets":"أساور","Earrings":"أقراط","Shop by Karat":"تسوق حسب العيار","Bridal":"الزفاف","Gifts":"الهدايا","Zero Making Charge":"بدون مصنعية","Gold Guide":"دليل الذهب",
-"Gold Jewellery · Dubai — Casablanca":"مجوهرات ذهب · دبي — الدار البيضاء",
-"Timeless gold,":"ذهب خالد،","made to":"صُنع ليلمع","shine":"كل يوم","every day.":" ",
-"Elegant rings, necklaces, bracelets and earrings — with clear English & Arabic descriptions, honest details and support that answers fast.":"خواتم وقلائد وأساور وأقراط أنيقة — بوصف واضح بالعربية والإنجليزية، تفاصيل صادقة ودعم سريع.",
-"Best gold jewellery in Dubai — أفضل مجوهرات ذهب في دبي":"أفضل مجوهرات ذهب في دبي",
-"Shop gold jewellery by category":"تسوق المجوهرات الذهبية حسب الفئة",
-"Shop by karat — تسوق حسب العيار":"تسوق حسب العيار",
-"Collections":"المجموعات","All products":"كل المنتجات","Rings":"الخواتم",
-"Shop by occasion & price":"تسوق حسب المناسبة والسعر",
-"Services — خدماتنا":"خدماتنا","Loved across the UAE":"محبوب في كل الإمارات",
-"Gold jewellery guide — دليل الذهب":"دليل المجوهرات الذهبية",
-"Add to cart":"أضف إلى السلة","Subscribe":"اشترك","Join the gold list ✦":"انضم إلى قائمة الذهب ✦",
-"Zero Making Charge Collection ✦":"مجموعة بدون مصنعية ✦"
-};
-let lang='en';
-function toggleLang(){
-  lang=(lang==='en')?'ar':'en';
-  document.documentElement.lang=lang;
-  document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
-  document.getElementById('langBtn').textContent=(lang==='ar')?'🌐 English':'🌐 عربي';
-  document.querySelectorAll('a,button,h1,h2,h3,p,span,div').forEach(el=>{
-    if(el.children.length===0){
-      const t=el.textContent.trim();
-      if(lang==='ar'&&AR[t]){el.dataset.en=t;el.textContent=AR[t];}
-      else if(lang==='en'&&el.dataset.en){el.textContent=el.dataset.en;}
-    }
-  });
-  const h1=document.querySelector('.hero h1');
-  if(h1)h1.innerHTML=(lang==='ar')?'ذهب خالد،<br>صُنع ليلمع <em>كل يوم</em>.':'Timeless gold,<br>made to <em>shine</em> every day.';
-  const search=document.getElementById('search');
-  if(search)search.placeholder=(lang==='ar')?'ابحث عن خواتم ذهب، سلاسل عيار 22…':'Search gold rings, 22K chains, خواتم ذهب…';
-}
 </script>
 </body>
 </html>
