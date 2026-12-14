@@ -103,7 +103,7 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
   </nav>
   <div class="topbar">Today's gold rate reference · 22K <b>AED 512/g</b> · 21K <b>AED 489/g</b> · 18K <b>AED 419/g</b> · Certified gold · UAE delivery</div>
   <nav class="menu">
-    <a href="#catalogue">Catalogue</a><a href="#shop">Gold Rings</a><a href="#shop">Necklaces</a><a href="#shop">Bracelets</a><a href="#shop">Earrings</a><a href="#karat">Shop by Karat</a><a href="#collections">Bridal</a><a href="#collections">Gifts</a><a href="#zero">Zero Making Charge</a><a href="#faq">Gold Guide</a><a href="#payment">Payment</a>
+    <a href="#catalogue">Catalogue</a><a href="#shop" onclick="showCat('rings')">Gold Rings</a><a href="#shop" onclick="showCat('necklaces')">Necklaces</a><a href="#shop" onclick="showCat('bracelets')">Bracelets</a><a href="#shop" onclick="showCat('earrings')">Earrings</a><a href="#karat">Shop by Karat</a><a href="#collections">Bridal</a><a href="#collections">Gifts</a><a href="#shop" onclick="showCat('zero')">Zero Making Charge</a><a href="#faq">Gold Guide</a><a href="#payment">Payment</a>
   </nav>
 
   <header class="hero">
@@ -140,11 +140,11 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
     <h2>Shop gold jewellery by category</h2>
     <p class="sub">Browse our catalogue of gold rings, necklaces, bracelets and earrings in Dubai &amp; the UAE — تسوق المجوهرات الذهبية: خواتم، قلائد، أساور وأقراط ذهب عيار 18 و21 و22.</p>
     <div class="cats">
-      <a class="cat-card" href="#shop"><img src="ring.jpg" alt="Gold rings in Dubai — خواتم ذهب"><span>Gold Rings · خواتم</span></a>
-      <a class="cat-card" href="#shop"><img src="necklace.jpg" alt="Gold necklaces in Dubai — قلائد ذهب"><span>Necklaces · قلائد</span></a>
-      <a class="cat-card" href="#shop"><img src="bracelet.jpg" alt="Gold bracelets in Dubai — أساور ذهب"><span>Bracelets · أساور</span></a>
-      <a class="cat-card" href="#zero"><img src="bracelet.jpg" alt="Zero making charge gold jewellery Dubai — ذهب بدون مصنعية"><span>Zero Making Charge · بدون مصنعية</span></a>
-      <a class="cat-card" href="#shop"><img src="earrings.jpg" alt="Gold earrings in Dubai — أقراط ذهب"><span>Earrings · أقراط</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('rings')"><img src="ring.jpg" alt="Gold rings in Dubai — خواتم ذهب"><span>Gold Rings · خواتم</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('necklaces')"><img src="necklace.jpg" alt="Gold necklaces in Dubai — قلائد ذهب"><span>Necklaces · قلائد</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('bracelets')"><img src="bracelet.jpg" alt="Gold bracelets in Dubai — أساور ذهب"><span>Bracelets · أساور</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('zero')"><img src="bracelet.jpg" alt="Zero making charge gold jewellery Dubai — ذهب بدون مصنعية"><span>Zero Making Charge · بدون مصنعية</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('earrings')"><img src="earrings.jpg" alt="Gold earrings in Dubai — أقراط ذهب"><span>Earrings · أقراط</span></a>
     </div>
   </section>
 
@@ -333,6 +333,36 @@ function searchProducts(q){
   if(q)document.getElementById('shop').scrollIntoView({behavior:'smooth'});
 }
 
+
+const CATALOG=[];
+const styles=['Aurora','Luna','Riviera','Amira','Heritage','Classic','Éclat','Sahara','Noor','Zahra','Layl','Qamar','Shams','Ward','Yasmin','Faris','Dana','Layla','Omar','Sofia'];
+const types={rings:['Gold Ring','خاتم ذهب','ring.jpg'],necklaces:['Gold Necklace','قلادة ذهب','necklace.jpg'],bracelets:['Gold Bracelet','سوار ذهب','bracelet.jpg'],earrings:['Gold Earrings','أقراط ذهب','earrings.jpg']};
+const karats=['18K','21K','22K'];
+Object.keys(types).forEach(cat=>{
+  for(let i=0;i<100;i++){
+    const k=karats[i%3], name=styles[i%20]+' '+k+' '+types[cat][0]+' '+(Math.floor(i/20)+1);
+    const price=499+((i*137)%4500);
+    CATALOG.push({cat,zero:i%4===0,name,ar:types[cat][1]+' عيار '+k.slice(0,2),img:types[cat][2],price,was:Math.round(price*1.22),k});
+  }
+});
+let shown=24, currentCat='all';
+function renderCat(){
+  const grid=document.querySelector('.grid'); if(!grid)return;
+  let list=CATALOG.filter(x=>currentCat==='all'||x.cat===currentCat||(currentCat==='zero'&&x.zero));
+  const head=document.querySelector('#shop h2')||document.querySelector('.section h2');
+  grid.innerHTML=list.slice(0,shown).map(x=>`<article class="product"><img src="${x.img}" alt="${x.name} Dubai — ${x.ar}" loading="lazy"><div class="info"><span class="tag">${x.cat} · ${x.k}${x.zero?' · Zero Making Charge':''}</span><h3>${x.name}</h3><p>${x.ar}</p><p>Certified ${x.k} gold jewellery in Dubai, UAE — fast insured delivery, best gold price${x.zero?', zero making charge':''}.</p><p style="font-size:.85rem">⚖️ Certified weight & purity · VAT invoice · 4 interest-free payments</p><div class="row"><span class="price"><s>AED ${x.was.toLocaleString()}</s> AED ${x.price.toLocaleString()}</span><button onclick="add(this)">Add to cart</button></div></div></article>`).join('')
+  + (list.length>shown?`<div style="grid-column:1/-1;text-align:center"><button onclick="shown+=24;renderCat()" style="padding:14px 28px">Load more (${list.length-shown} more)</button></div>`:'');
+  const count=document.getElementById('catCount'); if(count)count.textContent=list.length+' products';
+}
+function showCat(c){currentCat=c;shown=24;document.getElementById('drawer').classList.remove('open');
+  const t=document.getElementById('catTitle'); if(t)t.textContent={all:'All Products — كل المنتجات',rings:'Gold Rings in Dubai — خواتم ذهب في دبي',necklaces:'Gold Necklaces in Dubai — قلائد ذهب في دبي',bracelets:'Gold Bracelets in Dubai — أساور ذهب في دبي',earrings:'Gold Earrings in Dubai — أقراط ذهب في دبي',zero:'Zero Making Charge — بدون مصنعية'}[c];
+  renderCat(); document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
+document.addEventListener('DOMContentLoaded',()=>{
+  const sec=document.querySelector('.grid').closest('section'); sec.id='shop';
+  const h=sec.querySelector('h2'); if(h){h.id='catTitle';}
+  const p=document.createElement('p');p.id='catCount';p.className='sub';h.after(p);
+  renderCat();
+});
 </script>
 </body>
 </html>
