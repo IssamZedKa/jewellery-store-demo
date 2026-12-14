@@ -336,7 +336,7 @@ function searchProducts(q){
 
 const CATALOG=[];
 const styles=['Aurora','Luna','Riviera','Amira','Heritage','Classic','Éclat','Sahara','Noor','Zahra','Layl','Qamar','Shams','Ward','Yasmin','Faris','Dana','Layla','Omar','Sofia'];
-const types={rings:['Gold Ring','خاتم ذهب','ring.jpg'],necklaces:['Gold Necklace','قلادة ذهب','necklace.jpg'],bracelets:['Gold Bracelet','سوار ذهب','bracelet.jpg'],earrings:['Gold Earrings','أقراط ذهب','earrings.jpg']};
+const types={rings:['Gold Ring','خاتم ذهب','ring.jpg'],necklaces:['Gold Necklace','قلادة ذهب','necklace.jpg'],bracelets:['Gold Bracelet','سوار ذهب','bracelet.jpg'],earrings:['Gold Earrings','أقراط ذهب','earrings.jpg'],bangles:['Gold Bangle','غويشة ذهب','bracelet.jpg'],sets:['Gold Set','طقم ذهب','necklace.jpg'],bars:['Gold Bar','سبيكة ذهب','bracelet.jpg']};
 const karats=['18K','21K','22K'];
 Object.keys(types).forEach(cat=>{
   for(let i=0;i<100;i++){
@@ -355,7 +355,7 @@ function renderCat(){
   const count=document.getElementById('catCount'); if(count)count.textContent=list.length+' products';
 }
 function showCat(c){currentCat=c;shown=24;document.getElementById('drawer').classList.remove('open');
-  const t=document.getElementById('catTitle'); if(t)t.textContent={all:'All Products — كل المنتجات',rings:'Gold Rings in Dubai — خواتم ذهب في دبي',necklaces:'Gold Necklaces in Dubai — قلائد ذهب في دبي',bracelets:'Gold Bracelets in Dubai — أساور ذهب في دبي',earrings:'Gold Earrings in Dubai — أقراط ذهب في دبي',zero:'Zero Making Charge — بدون مصنعية'}[c];
+  const t=document.getElementById('catTitle'); if(t)t.textContent={all:'All Products — كل المنتجات',rings:'Gold Rings in Dubai — خواتم ذهب في دبي',necklaces:'Gold Necklaces in Dubai — قلائد ذهب في دبي',bracelets:'Gold Bracelets in Dubai — أساور ذهب في دبي',earrings:'Gold Earrings in Dubai — أقراط ذهب في دبي',zero:'Zero Making Charge — بدون مصنعية',bangles:'Gold Bangles in Dubai — غوايش ذهب في دبي',sets:'Gold Sets in Dubai — أطقم ذهب في دبي',bars:'Gold Bars in Dubai — سبائك ذهب في دبي'}[c];
   renderCat(); document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
 document.addEventListener('DOMContentLoaded',()=>{
   const sec=document.querySelector('.grid').closest('section'); sec.id='shop';
