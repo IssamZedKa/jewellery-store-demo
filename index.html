@@ -101,6 +101,12 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 @media(min-width:900px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
 .cat-card{border-radius:50%;aspect-ratio:1/1}
 .cat-card span{left:50%;transform:translateX(-50%);white-space:nowrap}
+
+.product{background:#f7f5f0;color:#222;border-radius:16px}
+.product img{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:cover!important}
+.product .info{padding:12px}
+.product h3{font-size:.95rem;margin:6px 0}
+.product p{font-size:.8rem;color:#555;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 
 <link rel="canonical" href="https://issamzedka.github.io/jewellery-store-demo/">
@@ -395,7 +401,7 @@ function renderCat(){
   const grid=document.querySelector('.grid'); if(!grid)return;
   let list=CATALOG.filter(x=>currentCat==='all'||x.cat===currentCat||(currentCat==='zero'&&x.zero));
   const head=document.querySelector('#shop h2')||document.querySelector('.section h2');
-  grid.innerHTML=list.slice(0,shown).map(x=>`<article class="product"><img src="${x.img}" alt="${x.name} Dubai — ${x.ar}" loading="lazy" decoding="async" width="500" height="500"><div class="info"><span class="tag">${x.cat} · ${x.k}${x.zero?' · Zero Making Charge':''}</span><h3 onclick="openProduct('${x.name}','${x.k}','${x.cat}',${x.price})" style="cursor:pointer">${x.name}</h3><p>${x.ar}</p><p>Hand-finished certified ${x.k} gold with hallmarked purity, clear weight and VAT invoice. Buy online in Dubai & UAE with fast insured delivery, best gold price${x.zero?', zero making charge — pay gold value only':''}, Tabby/Tamara installments and Arabic & English support.</p><p style="font-size:.85rem">⚖️ Certified weight & purity · VAT invoice · 4 interest-free payments</p><div class="row"><span class="price"><s>AED ${x.was.toLocaleString()}</s> AED ${x.price.toLocaleString()}</span><button onclick="add(this)">Add to cart</button></div></div></article>`).join('')
+  grid.innerHTML=list.slice(0,shown).map(x=>`<article class="product"><img src="${x.img}" alt="${x.name} Dubai — ${x.ar}" loading="lazy" decoding="async" width="500" height="500" style="object-position:${20+(x.price%60)}% 50%"><div class="info"><span class="tag">${x.cat} · ${x.k}${x.zero?' · Zero Making Charge':''}</span><h3 onclick="openProduct('${x.name}','${x.k}','${x.cat}',${x.price})" style="cursor:pointer">${x.name}</h3><p>${x.ar}</p><p>Hand-finished certified ${x.k} gold with hallmarked purity, clear weight and VAT invoice. Buy online in Dubai & UAE with fast insured delivery, best gold price${x.zero?', zero making charge — pay gold value only':''}, Tabby/Tamara installments and Arabic & English support.</p><p style="font-size:.85rem">⚖️ Certified weight & purity · VAT invoice · 4 interest-free payments</p><div class="row"><span class="price"><s>AED ${x.was.toLocaleString()}</s> AED ${x.price.toLocaleString()}</span><button onclick="add(this)">Add to cart</button></div></div></article>`).join('')
   + (list.length>shown?`<div style="grid-column:1/-1;text-align:center"><button onclick="shown+=24;renderCat()" style="padding:14px 28px">Load more (${list.length-shown} more)</button></div>`:'');
   const count=document.getElementById('catCount'); if(count)count.textContent=list.length+' products';
 }
