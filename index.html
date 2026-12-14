@@ -399,14 +399,14 @@ function renderCat(){
   + (list.length>shown?`<div style="grid-column:1/-1;text-align:center"><button onclick="shown+=24;renderCat()" style="padding:14px 28px">Load more (${list.length-shown} more)</button></div>`:'');
   const count=document.getElementById('catCount'); if(count)count.textContent=list.length+' products';
 }
-function showCat(c){currentCat=c;shown=24;document.querySelectorAll('.wrap > section, .wrap > header').forEach(el=>{if(el.id!=='shop')el.style.display='none'});const shop=document.getElementById('shop');if(shop)shop.style.display='block';document.getElementById('drawer').classList.remove('open');
+function showCat(c){currentCat=c;shown=24;document.querySelectorAll('.wrap > section, .wrap > header, .wrap > main').forEach(el=>{if(el.id!=='shop'&&el.id!=='collections')el.style.display='none'});document.getElementById('shop').style.display='grid';document.getElementById('collections').style.display='block';document.getElementById('drawer').classList.remove('open');
   const t=document.getElementById('catTitle'); if(t)t.textContent={all:'All Products — كل المنتجات',rings:'Gold Rings in Dubai — خواتم ذهب في دبي',necklaces:'Gold Necklaces in Dubai — قلائد ذهب في دبي',bracelets:'Gold Bracelets in Dubai — أساور ذهب في دبي',earrings:'Gold Earrings in Dubai — أقراط ذهب في دبي',zero:'Zero Making Charge — بدون مصنعية',bangles:'Gold Bangles in Dubai — غوايش ذهب في دبي',sets:'Gold Sets in Dubai — أطقم ذهب في دبي',bars:'Gold Bars in Dubai — سبائك ذهب في دبي'}[c];
   renderCat(); document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
 document.addEventListener('DOMContentLoaded',()=>{
-  const sec=document.querySelector('.grid').closest('section'); sec.id='shop';
+  const sec=document.getElementById('collections');
   const h=sec.querySelector('h2'); if(h){h.id='catTitle';}
-  const back=document.createElement('button');back.textContent='← Back to Collections';back.onclick=()=>{document.querySelectorAll('.wrap > section, .wrap > header').forEach(el=>el.style.display='');sec.style.display='none';window.scrollTo({top:0,behavior:'smooth'})};h.before(back);const p=document.createElement('p');p.id='catCount';p.className='sub';h.after(p);
-  sec.style.display='none';
+  const back=document.createElement('button');back.textContent='← Back to Collections';back.onclick=()=>{document.querySelectorAll('.wrap > section, .wrap > header, .wrap > main').forEach(el=>el.style.display='');sec.style.display='none';document.getElementById('shop').style.display='none';window.scrollTo({top:0,behavior:'smooth'})};h.before(back);const p=document.createElement('p');p.id='catCount';p.className='sub';h.after(p);
+  sec.style.display='none';document.getElementById('shop').style.display='none';
 });
 
 
