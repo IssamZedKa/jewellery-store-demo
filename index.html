@@ -43,6 +43,33 @@ footer{text-align:center;color:var(--muted);margin-top:54px;font-size:.92rem}
 footer a{color:var(--green);text-decoration:none;font-weight:700}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:1fr}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
+
+.topbar{background:linear-gradient(90deg,rgba(216,179,106,.18),rgba(149,214,94,.14));border:1px solid var(--line);border-radius:999px;text-align:center;padding:9px 16px;font-size:.9rem;color:var(--muted);margin-top:16px}
+.topbar b{color:var(--gold)}
+.menu{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:22px 0 6px}
+.menu a{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem}
+.menu a:hover{border-color:var(--gold);color:var(--gold)}
+.section{margin-top:52px}
+.section h2{font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.01em}
+.section .sub{color:var(--muted);margin:6px 0 20px;max-width:720px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat-card{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.cat-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .4s}
+.cat-card:hover img{transform:scale(1.06)}
+.cat-card span{position:absolute;left:14px;bottom:12px;background:rgba(10,11,14,.78);padding:7px 14px;border-radius:999px;font-weight:800}
+.karats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.karat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center}
+.karat .k{font-size:2rem;font-weight:800;color:var(--gold)}
+.karat p{color:var(--muted);font-size:.93rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.filters button{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line)}
+.filters button.active{background:var(--gold);color:#171106}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.faq .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.faq p{color:var(--muted);font-size:.95rem;margin-top:6px}
+.footmenu{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:26px 0 10px}
+.footmenu a{color:var(--muted);text-decoration:none;font-weight:600}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,1fr)}.karats,.faq{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -50,6 +77,10 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
   <nav>
     <div class="logo">Lumière<span>.</span></div>
     <div class="links"><a href="#shop">Shop</a><a href="#why">Why us</a><span class="cart">Cart · <b id="count">0</b></span></div>
+  </nav>
+  <div class="topbar">Today's gold rate reference · 22K <b>AED 512/g</b> · 21K <b>AED 489/g</b> · 18K <b>AED 419/g</b> · Certified gold · UAE delivery</div>
+  <nav class="menu">
+    <a href="#catalogue">Catalogue</a><a href="#shop">Gold Rings</a><a href="#shop">Necklaces</a><a href="#shop">Bracelets</a><a href="#shop">Earrings</a><a href="#karat">Shop by Karat</a><a href="#collections">Bridal</a><a href="#collections">Gifts</a><a href="#faq">Gold Guide</a>
   </nav>
 
   <header class="hero">
@@ -59,30 +90,89 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
     <div class="badges"><span class="badge">✦ Certified gold</span><span class="badge">✦ Arabic &amp; English support</span><span class="badge">✦ Fast delivery</span><span class="badge">✦ Easy returns</span></div>
   </header>
 
+  
+  <section class="section" id="catalogue">
+    <h2>Shop gold jewellery by category</h2>
+    <p class="sub">Browse our catalogue of gold rings, necklaces, bracelets and earrings in Dubai &amp; the UAE — تسوق المجوهرات الذهبية: خواتم، قلائد، أساور وأقراط ذهب عيار 18 و21 و22.</p>
+    <div class="cats">
+      <a class="cat-card" href="#shop"><img src="ring.jpg" alt="Gold rings in Dubai — خواتم ذهب"><span>Gold Rings · خواتم</span></a>
+      <a class="cat-card" href="#shop"><img src="necklace.jpg" alt="Gold necklaces in Dubai — قلائد ذهب"><span>Necklaces · قلائد</span></a>
+      <a class="cat-card" href="#shop"><img src="bracelet.jpg" alt="Gold bracelets in Dubai — أساور ذهب"><span>Bracelets · أساور</span></a>
+      <a class="cat-card" href="#shop"><img src="earrings.jpg" alt="Gold earrings in Dubai — أقراط ذهب"><span>Earrings · أقراط</span></a>
+    </div>
+  </section>
+
+  <section class="section" id="karat">
+    <h2>Shop by karat — تسوق حسب العيار</h2>
+    <p class="sub">Choose the gold purity that fits your style and budget, from everyday 18K designs to rich 22K bridal gold.</p>
+    <div class="karats">
+      <div class="karat"><div class="k">18K</div><h3>18K Gold Jewellery</h3><p>Modern everyday designs, diamond settings and the best value for daily wear.</p></div>
+      <div class="karat"><div class="k">21K</div><h3>21K Gold Jewellery</h3><p>The Gulf favourite — rich colour, strong value, perfect for sets and gifts.</p></div>
+      <div class="karat"><div class="k">22K</div><h3>22K Gold Jewellery</h3><p>Traditional bridal gold with maximum purity — bangles, chains and wedding sets.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="collections">
+    <h2>Collections</h2>
+    <p class="sub">Bridal &amp; wedding jewellery · Everyday gold · Gifts for her · Diamond jewellery — مجوهرات الزفاف والهدايا والألماس.</p>
+    <div class="filters" id="filters">
+      <button class="active" onclick="filterCat('all',this)">All products</button>
+      <button onclick="filterCat('rings',this)">Rings</button>
+      <button onclick="filterCat('necklaces',this)">Necklaces</button>
+      <button onclick="filterCat('bracelets',this)">Bracelets</button>
+      <button onclick="filterCat('earrings',this)">Earrings</button>
+    </div>
+  </section>
+
   <main class="grid" id="shop">
-    <article class="product">
+    <article class="product" data-cat="rings">
       <img src="ring.jpg" alt="Gold diamond ring — خاتم ذهب بالألماس">
       <div class="info"><div class="cat">Rings</div><h3>Aurora Diamond Ring</h3><div class="ar">خاتم أورورا بالألماس</div>
       <p>18K gold ring with a brilliant-cut diamond. A timeless piece for engagements and everyday elegance.</p>
       <div class="row"><span class="price"><small>AED 2,450</small>AED 1,999</span><button onclick="add(this)">Add to cart</button></div></div>
     </article>
-    <article class="product">
+    <article class="product" data-cat="necklaces">
       <img src="necklace.jpg" alt="Gold pendant necklace — قلادة ذهب">
       <div class="info"><div class="cat">Necklaces</div><h3>Luna Pendant Necklace</h3><div class="ar">قلادة لونا الذهبية</div>
       <p>Delicate 18K gold chain with a radiant pendant that catches the light with every movement.</p>
       <div class="row"><span class="price"><small>AED 1,890</small>AED 1,549</span><button onclick="add(this)">Add to cart</button></div></div>
     </article>
-    <article class="product">
+    <article class="product" data-cat="bracelets">
       <img src="bracelet.jpg" alt="Gold bracelet — سوار ذهب">
       <div class="info"><div class="cat">Bracelets</div><h3>Riviera Gold Bracelet</h3><div class="ar">سوار ريفييرا الذهبي</div>
       <p>Sculpted 18K gold bracelet with a polished finish — refined alone, striking when stacked.</p>
       <div class="row"><span class="price"><small>AED 2,150</small>AED 1,799</span><button onclick="add(this)">Add to cart</button></div></div>
     </article>
-    <article class="product">
+    <article class="product" data-cat="earrings">
       <img src="earrings.jpg" alt="Gold diamond earrings — أقراط ذهب بالألماس">
       <div class="info"><div class="cat">Earrings</div><h3>Éclat Diamond Earrings</h3><div class="ar">أقراط إكلا بالألماس</div>
       <p>Gold drop earrings with sparkling diamonds, designed to elevate evening and occasion looks.</p>
       <div class="row"><span class="price"><small>AED 1,640</small>AED 1,299</span><button onclick="add(this)">Add to cart</button></div></div>
+    </article>
+
+    <article class="product" data-cat="rings">
+      <img src="ring.jpg" alt="21K gold ring Dubai — خاتم ذهب عيار 21">
+      <div class="info"><div class="cat">Rings · 21K</div><h3>Heritage 21K Gold Ring</h3><div class="ar">خاتم تراثي عيار 21</div>
+      <p>Rich 21K gold ring with Arabic-inspired detailing — a Gulf classic for weddings and gifts.</p>
+      <div class="row"><span class="price"><small>AED 1,780</small>AED 1,499</span><button onclick="add(this)">Add to cart</button></div></div>
+    </article>
+    <article class="product" data-cat="necklaces">
+      <img src="necklace.jpg" alt="22K gold chain necklace Dubai — سلسلة ذهب عيار 22">
+      <div class="info"><div class="cat">Necklaces · 22K</div><h3>Classic 22K Gold Chain</h3><div class="ar">سلسلة ذهب عيار 22</div>
+      <p>Traditional 22K gold chain with certified purity — bridal weight, timeless shine.</p>
+      <div class="row"><span class="price"><small>AED 3,250</small>AED 2,899</span><button onclick="add(this)">Add to cart</button></div></div>
+    </article>
+    <article class="product" data-cat="bracelets">
+      <img src="bracelet.jpg" alt="21K gold bangle bracelet UAE — غويشة ذهب عيار 21">
+      <div class="info"><div class="cat">Bracelets · 21K</div><h3>Amira 21K Gold Bangle</h3><div class="ar">غويشة أميرة عيار 21</div>
+      <p>Elegant 21K bangle made for stacking — the essential piece of every Gulf jewellery box.</p>
+      <div class="row"><span class="price"><small>AED 2,420</small>AED 2,099</span><button onclick="add(this)">Add to cart</button></div></div>
+    </article>
+    <article class="product" data-cat="earrings">
+      <img src="earrings.jpg" alt="18K gold earrings Dubai gift — أقراط ذهب عيار 18">
+      <div class="info"><div class="cat">Earrings · 18K</div><h3>Everyday 18K Gold Earrings</h3><div class="ar">أقراط يومية عيار 18</div>
+      <p>Lightweight 18K earrings for daily elegance — a perfect first gold gift.</p>
+      <div class="row"><span class="price"><small>AED 980</small>AED 799</span><button onclick="add(this)">Add to cart</button></div></div>
     </article>
   </main>
 
@@ -92,13 +182,33 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
     <div class="card"><h3>Customer-first support</h3><p>Fast answers on sizing, pricing and availability by chat, email and messaging — in English &amp; Arabic.</p></div>
   </section>
 
+
+  <section class="section" id="faq">
+    <h2>Gold jewellery guide — دليل الذهب</h2>
+    <p class="sub">Everything to know before buying gold jewellery in Dubai and the UAE.</p>
+    <div class="faq">
+      <div class="card"><h3>18K, 21K or 22K — which gold is best?</h3><p>18K suits everyday and diamond designs, 21K is the Gulf favourite for sets and gifts, and 22K offers maximum purity for bridal gold. All our pieces are certified and hallmarked.</p></div>
+      <div class="card"><h3>How is gold jewellery priced?</h3><p>Prices follow the daily gold rate per gram plus craftsmanship. We show clear AED prices, weight and karat on every product — no surprises at checkout.</p></div>
+      <div class="card"><h3>Do you deliver across the UAE?</h3><p>Yes — fast, insured delivery in Dubai and across the Emirates, with a tax invoice and authenticity certificate included with every order.</p></div>
+      <div class="card"><h3>Can I pay in installments?</h3><p>Split your purchase into easy monthly payments at checkout, and exchange or return within our clear policy window.</p></div>
+    </div>
+  </section>
   <footer>
+    <div class="footmenu"><a href="#catalogue">Catalogue</a><a href="#karat">Shop by Karat</a><a href="#collections">Collections</a><a href="#faq">Gold Guide</a><a href="https://issamzedka.github.io/issam-services/">About the designer</a></div>
     <p>Lumière Jewellery — concept store designed &amp; built by <a href="https://issamzedka.github.io/issam-services/">Issam</a> · Shopify listings, Arabic descriptions &amp; SEO</p>
   </footer>
 </div>
 <script>
 let n=0;
 function add(btn){n++;document.getElementById('count').textContent=n;btn.textContent='Added ✓';setTimeout(()=>btn.textContent='Add to cart',1400);}
+
+function filterCat(cat,btn){
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product').forEach(p=>{
+    p.style.display=(cat==='all'||p.dataset.cat===cat)?'':'none';
+  });
+}
 </script>
 </body>
 </html>
