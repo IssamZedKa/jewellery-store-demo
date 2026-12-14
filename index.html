@@ -13,7 +13,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px 70px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0;flex-wrap:wrap;gap:12px}
 .logo{font-size:1.5rem;font-weight:800}.logo span{color:var(--gold)}
-nav .links{display:flex;gap:20px;align-items:center}
+nav .links{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 nav a{color:var(--muted);text-decoration:none;font-weight:600}nav a:hover{color:var(--text)}
 .cart{background:var(--card);border:1px solid var(--line);padding:9px 18px;border-radius:999px;font-weight:700}
 .cart b{color:var(--green)}
@@ -97,7 +97,7 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
   </nav>
   <div class="topbar">Today's gold rate reference · 22K <b>AED 512/g</b> · 21K <b>AED 489/g</b> · 18K <b>AED 419/g</b> · Certified gold · UAE delivery</div>
   <nav class="menu">
-    <a href="#catalogue">Catalogue</a><a href="#shop">Gold Rings</a><a href="#shop">Necklaces</a><a href="#shop">Bracelets</a><a href="#shop">Earrings</a><a href="#karat">Shop by Karat</a><a href="#collections">Bridal</a><a href="#collections">Gifts</a><a href="#zero">Zero Making Charge</a><a href="#faq">Gold Guide</a>
+    <a href="#catalogue">Catalogue</a><a href="#shop">Gold Rings</a><a href="#shop">Necklaces</a><a href="#shop">Bracelets</a><a href="#shop">Earrings</a><a href="#karat">Shop by Karat</a><a href="#collections">Bridal</a><a href="#collections">Gifts</a><a href="#zero">Zero Making Charge</a><a href="#faq">Gold Guide</a><a href="#payment">Payment</a>
   </nav>
 
   <header class="hero">
@@ -271,6 +271,18 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
       <div class="searchbar"><input type="email" placeholder="Your email address"><button onclick="this.textContent='Subscribed ✓'">Subscribe</button></div>
       <div class="pay"><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>Tabby</span><span>Tamara</span><span>Cash on delivery</span></div>
     </div>
+  </section>
+
+  <section class="section" id="payment">
+    <h2>Payment &amp; checkout — الدفع</h2>
+    <p class="sub">Secure checkout on phone, tablet and Windows PC: pay by card, Apple Pay, Tabby/Tamara installments, bank transfer or cash on delivery across the UAE.</p>
+    <div class="services">
+      <div class="card"><div class="ic">💳</div><h3>Card payment</h3><p>Visa &amp; Mastercard — secure online payment with VAT invoice.</p></div>
+      <div class="card"><div class="ic">🍎</div><h3>Apple Pay</h3><p>One-tap checkout on iPhone and supported devices.</p></div>
+      <div class="card"><div class="ic">🗓️</div><h3>Installments</h3><p>Tabby &amp; Tamara — split into 3–4 interest-free payments.</p></div>
+      <div class="card"><div class="ic">💵</div><h3>Cash on delivery</h3><p>Pay cash or bank transfer when your gold arrives, insured.</p></div>
+    </div>
+    <div class="pay"><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>Tabby</span><span>Tamara</span><span>Bank transfer</span><span>Cash on delivery</span></div>
   </section>
   <section class="section" id="faq">
     <h2>Gold jewellery guide — دليل الذهب</h2>
