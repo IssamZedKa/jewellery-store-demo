@@ -124,6 +124,9 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 <meta property="og:type" content="website">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Lumière Jewellery","description":"Gold jewellery in Dubai UAE — 18K 21K 22K rings necklaces bracelets bangles sets gold bars, zero making charge, fast delivery","areaServed":"AE","currenciesAccepted":"AED"}
+
+let LANG='en';
+function siteLang(){LANG=LANG==='en'?'ar':'en';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=LANG==='en'?el.dataset.en:el.dataset.ar);document.documentElement.lang=LANG;if(navigator.vibrate)navigator.vibrate(20);}
 </script>
 </head>
 <body>
@@ -165,7 +168,7 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 <div class="wrap">
   <nav>
     <button id="burger" onclick="document.getElementById('drawer').classList.toggle('open')" style="font-size:1.5rem;background:none;border:none;color:var(--text);cursor:pointer" aria-label="Menu">☰</button><div class="logo">Lumière<span>.</span></div>
-    <div class="links"><a href="#shop">Shop</a><a href="#why">Why us</a><span class="cart" onclick="openCart()" style="cursor:pointer;position:relative">🛒 Cart <b id="count" style="background:var(--gold);color:#111;border-radius:999px;padding:2px 9px;transition:transform .25s">0</b></span></div>
+    <div class="links"><a href="#shop">Shop</a><a href="#why">Why us</a><button id="langToggle" onclick="siteLang()" style="padding:7px 12px">EN | عربي</button> <span class="cart" onclick="openCart()" style="cursor:pointer;position:relative">🛒 Cart <b id="count" style="background:var(--gold);color:#111;border-radius:999px;padding:2px 9px;transition:transform .25s">0</b></span></div>
   </nav>
   <div class="topbar">Today's gold rate reference · 22K <b>AED 512/g</b> · 21K <b>AED 489/g</b> · 18K <b>AED 419/g</b> · Certified gold · UAE delivery</div>
   <nav class="menu">
@@ -206,14 +209,14 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
     <h2>Shop gold jewellery by category</h2>
     <p class="sub">Browse our catalogue of gold rings, necklaces, bracelets and earrings in Dubai &amp; the UAE — تسوق المجوهرات الذهبية: خواتم، قلائد، أساور وأقراط ذهب عيار 18 و21 و22.</p>
     <div class="cats">
-      <a class="cat-card" href="#shop" onclick="showCat('rings')"><img src="ring.jpg" alt="Gold rings in Dubai — خواتم ذهب"><span>Gold Rings · خواتم</span></a>
-      <a class="cat-card" href="#shop" onclick="showCat('necklaces')"><img src="necklace.jpg" alt="Gold necklaces in Dubai — قلائد ذهب"><span>Necklaces · قلائد</span></a>
-      <a class="cat-card" href="#shop" onclick="showCat('bracelets')"><img src="bracelet.jpg" alt="Gold bracelets in Dubai — أساور ذهب"><span>Bracelets · أساور</span></a>
-      <a class="cat-card" href="#shop" onclick="showCat('zero')"><img src="bracelet.jpg" alt="Zero making charge gold jewellery Dubai — ذهب بدون مصنعية"><span>Zero Making Charge · بدون مصنعية</span></a>
-      <a class="cat-card" href="#shop" onclick="showCat('earrings')"><img src="earrings.jpg" alt="Gold earrings in Dubai — أقراط ذهب"><span>Earrings · أقراط</span></a>
-    <a class="cat-card" href="#shop" onclick="showCat('bangles')"><img src="bangle.jpg" alt="Gold bangles in Dubai — غوايش ذهب"><span>Bangles · غوايش</span></a>
-      <a class="cat-card" href="#shop" onclick="showCat('sets')"><img src="set.jpg" alt="Gold sets in Dubai — أطقم ذهب"><span>Sets · أطقم</span></a>
-      <a class="cat-card" href="#shop" onclick="showCat('bars')"><img src="bar.jpg" alt="Gold bars in Dubai — سبائك ذهب"><span>Gold Bars · سبائك</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('rings')"><img src="https://cdn.shopify.com/s/files/1/0553/7765/7913/files/AFR09301.jpg?width=500" alt="Gold rings in Dubai — خواتم ذهب"><span data-en="Gold Rings" data-ar="خواتم ذهب">Gold Rings</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('necklaces')"><img src="https://cdn.shopify.com/s/files/1/0553/7765/7913/products/AFN01370.jpg?width=500" alt="Gold necklaces in Dubai — قلائد ذهب"><span data-en="Necklaces" data-ar="قلائد ذهب">Necklaces</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('bracelets')"><img src="https://cdn.shopify.com/s/files/1/0553/7765/7913/files/AFB08946.jpg?width=500" alt="Gold bracelets in Dubai — أساور ذهب"><span data-en="Bracelets" data-ar="أساور ذهب">Bracelets</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('zero')"><img src="https://cdn.shopify.com/s/files/1/0553/7765/7913/files/AFR05922_1.webp?width=500" alt="Zero making charge gold jewellery Dubai — ذهب بدون مصنعية"><span data-en="Zero Making Charge" data-ar="بدون مصنعية">Zero Making Charge</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('earrings')"><img src="https://cdn.shopify.com/s/files/1/0553/7765/7913/files/AFE09352.jpg?width=500" alt="Gold earrings in Dubai — أقراط ذهب"><span data-en="Earrings" data-ar="أقراط ذهب">Earrings</span></a>
+    <a class="cat-card" href="#shop" onclick="showCat('bangles')"><img src="https://cdn.shopify.com/s/files/1/0553/7765/7913/files/AFBG00333_5.jpg?width=500" alt="Gold bangles in Dubai — غوايش ذهب"><span data-en="Bangles" data-ar="غوايش ذهب">Bangles</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('sets')"><img src="https://cdn.shopify.com/s/files/1/0553/7765/7913/files/AFC02763.jpg?width=500" alt="Gold sets in Dubai — أطقم ذهب"><span data-en="Sets" data-ar="أطقم ذهب">Sets</span></a>
+      <a class="cat-card" href="#shop" onclick="showCat('bars')"><img src="https://cdn.shopify.com/s/files/1/0553/7765/7913/files/AFGB00563.png?width=500" alt="Gold bars in Dubai — سبائك ذهب"><span data-en="Gold Bars" data-ar="سبائك ذهب">Gold Bars</span></a>
     </div>
   </section>
 
