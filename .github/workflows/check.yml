@@ -1,0 +1,12 @@
+name: Store check
+on: [push]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify store files
+        run: |
+          test -f index.html && echo "index.html OK"
+          test -f sitemap.xml && echo "sitemap OK"
+          grep -q "Lumière" index.html && echo "brand OK"
