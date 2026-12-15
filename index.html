@@ -178,7 +178,7 @@ button:hover,.menu a:hover{transform:translateY(-2px)}
 <div style="max-width:640px;margin:30px auto;background:#fff;color:#222;border-radius:20px;padding:22px">
 <button onclick="document.getElementById('productModal').style.display='none';try{history.replaceState(null,'','#'+(localStorage.getItem('lumiereCat')||''))}catch(e){}" style="float:right;background:none;border:none;font-size:1.4rem;cursor:pointer">✕</button>
 <img id="pmImg" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px">
-<h2 id="pmTitle"></h2><p id="pmAr" dir="rtl" style="display:none;text-align:right"></p><p id="pmPrice" style="font-weight:800;font-size:1.2rem"></p>
+<p id="crumbs" style="color:#c9a227;font-size:.85rem"></p><h2 id="pmTitle"></h2><p id="pmAr" dir="rtl" style="display:none;text-align:right"></p><p id="pmPrice" style="font-weight:800;font-size:1.2rem"></p>
 <div style="display:flex;gap:8px;margin:14px 0"><button onclick="pmLang('en')">English</button><button onclick="pmLang('ar')">العربية</button></div>
 <div id="pmEn"><h4>Product Description</h4><p id="pmDesc"></p><div id="pmInstall" style="border:1px solid #444;border-radius:14px;padding:14px;margin:12px 0;text-align:left"></div><div id="pmSpecs" style="border:1px solid #c9a227;border-radius:14px;padding:16px;line-height:1.9;text-align:left"></div><h4>Why You'll Love It</h4><p>Certified hallmarked gold, clear weight, VAT invoice, fast insured UAE delivery and Tabby/Tamara installments.</p></div><div id="pmArBox" style="display:none"><p id="pmDescAr" dir="rtl" style="text-align:right"></p></div>
 <ul><li>✅ Certified hallmarked gold purity</li><li>⚖️ Clear weight & VAT invoice</li><li>🚚 Fast insured delivery Dubai & UAE</li><li>💳 Tabby / Tamara installments</li><li>🏷️ Zero making charge offers</li><li>💬 Arabic & English support</li></ul>
@@ -472,7 +472,7 @@ function openProduct(name,k,cat,price,img,ar){PM={name,price};try{localStorage.s
 document.title=name+' in Dubai, UAE | Buy '+k+' Gold Online \u2014 Lumi\u00e8re Jewellery';
 let m=document.querySelector('meta[name="description"]');if(m)m.content='Buy '+name+' online in Dubai, UAE. Certified '+k+' hallmarked gold, best gold price, zero making charge, fast insured delivery. AED '+price.toLocaleString();
 document.getElementById('pmImg').src=img||'ring-white.jpg';
-document.getElementById('pmTitle').textContent=name;
+document.getElementById('pmTitle').textContent=name;let cr=document.getElementById('crumbs');if(cr)cr.textContent='Home / '+cat+' / '+name;let sb=document.getElementById('stickyBar');if(sb){sb.style.display='flex';document.getElementById('stickyInfo').textContent=name+' · AED '+price.toLocaleString()}
 document.getElementById('pmAr').textContent=ar||'';
 document.getElementById('pmPrice').textContent='AED '+price.toLocaleString();
 const styles=['hand-finished','polished','engraved','minimal','bridal','everyday','gift-ready','heritage-inspired'];const st=styles[price%styles.length];
