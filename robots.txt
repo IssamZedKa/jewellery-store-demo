@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://issamzedka.github.io/jewellery-store-demo/sitemap.xml
